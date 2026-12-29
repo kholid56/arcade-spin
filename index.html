@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TETRIS SATPAM & TUKANG GAS - Offline Edition</title>
+    <title>SPPBE AI OFFICE - Simulasi Karyawan AI Juragan Gas</title>
     <style>
         * {
             box-sizing: border-box;
@@ -13,602 +13,521 @@
             user-select: none;
         }
         body {
-            background: radial-gradient(circle at top, #1e293b, #090d16);
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background-color: #0b0f19;
+            color: #e2e8f0;
             min-height: 100vh;
-            padding: 15px;
-        }
-        .arena-game {
-            display: flex;
-            gap: 20px;
-            background: rgba(15, 23, 42, 0.9);
-            border: 3px solid #38bdf8;
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 780px;
-            width: 100%;
-        }
-        /* Area Papan Tetris Kiri */
-        .papan-wrapper {
-            position: relative;
-            background: #020617;
-            border: 4px solid #475569;
-            border-radius: 12px;
-            padding: 6px;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
-        }
-        canvas {
-            display: block;
-            background-color: #0b1120;
-            border-radius: 6px;
-        }
-        /* Overlay Mulai / Game Over */
-        .overlay-layar {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(2, 6, 23, 0.88);
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            padding: 20px;
-            border-radius: 8px;
         }
-        .overlay-layar h2 {
-            color: #fbbf24;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-        .overlay-layar p {
-            color: #cbd5e1;
-            font-size: 14px;
-            margin-bottom: 20px;
-            line-height: 1.4;
-        }
-        .btn-mulai {
-            background: linear-gradient(180deg, #22c55e, #15803d);
-            border: 2px solid #86efac;
-            color: white;
-            font-size: 18px;
-            font-weight: 900;
-            padding: 14px 28px;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
-        }
-        .btn-mulai:hover {
-            transform: scale(1.05);
-        }
-
-        /* Panel Kanan (Karakter Satpam, Skor, & Tombol Mouse) */
-        .panel-kanan {
-            width: 280px;
+        /* Header Bos */
+        .topbar {
+            width: 100%;
+            max-width: 1150px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-bottom: 2px solid #38bdf8;
+            border-radius: 14px;
+            padding: 14px 20px;
             display: flex;
-            flex-direction: column;
             justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
             gap: 12px;
         }
-        .header-judul {
-            text-align: center;
-            background: #1e293b;
-            padding: 10px;
-            border-radius: 12px;
-            border: 1px solid #334155;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .header-judul h1 {
-            font-size: 18px;
+        .brand h1 {
+            font-size: 19px;
             color: #38bdf8;
             letter-spacing: 0.5px;
         }
-        .header-judul span {
-            font-size: 12px;
-            color: #94a3b8;
+        .badge-live {
+            background: #059669;
+            color: #fff;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            animation: kedipLive 1.5s infinite;
+        }
+        @keyframes kedipLive {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .bos-panel {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .stat-pill {
+            background: #1f2937;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            border: 1px solid #374151;
+        }
+        .stat-pill strong { color: #fbbf24; }
+        .btn-bos {
+            background: #2563eb;
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-bos:hover { background: #1d4ed8; }
+        .btn-kopi { background: #d97706; }
+        .btn-kopi:hover { background: #b45309; }
+
+        /* Grid Utama: Kiri Kantor AI, Kanan Terminal Log AI */
+        .main-layout {
+            width: 100%;
+            max-width: 1150px;
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 16px;
         }
 
-        /* Kartu Karakter Pak Satpam */
-        .kartu-satpam {
-            background: linear-gradient(135deg, #1e3a8a, #172554);
-            border: 2px solid #60a5fa;
+        /* Area Kantor Virtual & Jalur Truk */
+        .kantor-ai {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Jalur Pantauan Truk Live */
+        .jalur-pantauan {
+            position: relative;
+            height: 125px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #334155;
             border-radius: 12px;
-            padding: 12px;
+            overflow: hidden;
+            padding: 10px;
+        }
+        .label-cctv {
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+        .zona-pos {
+            position: absolute;
+            bottom: 0;
+            height: 75px;
+            border-top: 2px dashed #475569;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 6px;
+            font-size: 10px;
+            color: #64748b;
+            font-weight: bold;
+        }
+        .truk-cctv {
+            position: absolute;
+            bottom: 24px;
+            left: -140px;
+            font-size: 38px;
+            transition: left 1.8s ease-in-out;
             display: flex;
             align-items: center;
+            gap: 4px;
+        }
+        .truk-cctv span {
+            font-size: 11px;
+            background: #fbbf24;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 900;
+        }
+
+        /* Meja Kerja 4 Karyawan AI */
+        .grid-karyawan {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
-        .avatar-satpam {
-            font-size: 44px;
+        .kartu-agent {
+            background: #1f2937;
+            border: 2px solid #374151;
+            border-radius: 12px;
+            padding: 14px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .kartu-agent.aktif-kerja {
+            border-color: #38bdf8;
+            background: #1e293b;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+        }
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .agent-avatar {
+            font-size: 34px;
             background: #0f172a;
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid #fbbf24;
-            flex-shrink: 0;
+            border: 1px solid #475569;
         }
-        .dialog-satpam {
+        .agent-info h3 {
+            font-size: 14px;
+            color: #f8fafc;
+        }
+        .agent-role {
+            font-size: 11px;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+        .status-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            background: #374151;
+            color: #9ca3af;
+        }
+        .kartu-agent.aktif-kerja .status-badge {
+            background: #0284c7;
+            color: #ffffff;
+        }
+        .balon-pikiran {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 10px;
             font-size: 12.5px;
             color: #fef08a;
-            font-weight: 600;
-            line-height: 1.3;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            line-height: 1.35;
         }
 
-        /* Kotak Skor & Balok Berikutnya */
-        .info-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+        /* Panel Kanan: Terminal Log Aktivitas AI */
+        .terminal-ai {
+            background: #090d16;
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            height: 460px;
         }
-        .stat-box {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 10px;
-            text-align: center;
-        }
-        .stat-box small {
-            display: block;
-            color: #94a3b8;
-            font-size: 11px;
-        }
-        .stat-box strong {
-            font-size: 20px;
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #1f2937;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: bold;
             color: #10b981;
         }
-
-        /* Tombol Kontrol Mouse Besar (Pengganti Keyboard) */
-        .kontrol-mouse {
-            background: #1e293b;
-            border: 2px solid #475569;
-            border-radius: 14px;
-            padding: 12px;
-        }
-        .kontrol-mouse p {
-            text-align: center;
-            font-size: 11px;
-            color: #94a3b8;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-        .grid-tombol {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .btn-ctrl {
-            background: linear-gradient(180deg, #334155, #1e293b);
-            border: 2px solid #64748b;
-            color: white;
-            font-size: 18px;
-            font-weight: bold;
-            padding: 14px 0;
-            border-radius: 10px;
-            cursor: pointer;
-            box-shadow: 0 3px 0 #0f172a;
-        }
-        .btn-ctrl:active {
-            transform: translateY(2px);
-            box-shadow: none;
-            background: #0284c7;
-        }
-        .btn-putar {
-            background: linear-gradient(180deg, #f59e0b, #d97706);
-            border-color: #fde047;
-            color: #000;
-        }
-        .btn-jatuh {
-            grid-column: span 3;
-            background: linear-gradient(180deg, #e11d48, #be123c);
-            border-color: #fda4af;
-            font-size: 14px;
-            padding: 11px;
-        }
-
-        .bar-bawah {
+        .log-list {
+            flex-grow: 1;
+            overflow-y: auto;
             display: flex;
+            flex-direction: column;
             gap: 8px;
-        }
-        .btn-opsi {
-            flex: 1;
-            background: #0284c7;
-            border: none;
-            color: white;
-            padding: 9px;
-            border-radius: 8px;
-            font-weight: bold;
+            font-family: 'Consolas', 'Courier New', monospace;
             font-size: 12px;
-            cursor: pointer;
+        }
+        .log-item {
+            background: #111827;
+            border-left: 3px solid #38bdf8;
+            padding: 8px 10px;
+            border-radius: 4px;
+            line-height: 1.35;
+        }
+        .log-item.uang { border-left-color: #fbbf24; }
+        .log-item.kopi { border-left-color: #10b981; }
+        .log-waktu {
+            color: #64748b;
+            font-size: 10px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 850px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .grid-karyawan { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<div class="arena-game">
-    <!-- Papan Utama Tetris -->
-    <div class="papan-wrapper">
-        <canvas id="papanTetris" width="300" height="600"></canvas>
-        
-        <div class="overlay-layar" id="layarOverlay">
-            <div style="font-size: 50px; margin-bottom: 10px;">👮‍♂️🛢️</div>
-            <h2 id="judulOverlay">TETRIS POS SATPAM & GAS LPG</h2>
-            <p id="teksOverlay">Rapikeun tabung gas jeung alat ronda ulah nepi ka numpuk ka luhur! Bisa diklik make mouse.</p>
-            <button class="btn-mulai" onclick="mulaiGame()">▶️ GASKEUN RONDA!</button>
+    <!-- Header Juragan Bos -->
+    <div class="topbar">
+        <div class="brand">
+            <h1>🤖 SPPBE AI WORKSPACE (ANTIGRAVITY MODE)</h1>
+            <span class="badge-live">● 4 KARYAWAN AI AKTIF</span>
+        </div>
+        <div class="bos-panel">
+            <div class="stat-pill">Truk Beres: <strong id="totalTruk">0</strong></div>
+            <div class="stat-pill">Kas Kopi Pos 1: <strong id="kasKopi">Rp 0</strong></div>
+            <button class="btn-bos" onclick="sidakBos()">📢 Perintah Sidak Bos</button>
+            <button class="btn-bos btn-kopi" onclick="traktirKopi()">☕ Traktir Kopi AI</button>
+            <button class="btn-bos" id="btnSuara" style="background: #059669;" onclick="toggleSuara()">🔊 Suara: ON</button>
         </div>
     </div>
 
-    <!-- Panel Kontrol & Pak Satpam -->
-    <div class="panel-kanan">
-        <div class="header-judul">
-            <h1>👮‍♂️ POS RONDA & GAS LPG 🛢️</h1>
-            <span>Edisi Realistis Kontrol Mouse</span>
-        </div>
+    <!-- Konten Utama -->
+    <div class="main-layout">
+        <!-- Kiri: Pantauan Truk & 4 Meja Karyawan AI -->
+        <div class="kantor-ai">
+            <!-- CCTV Pantauan Truk -->
+            <div class="jalur-pantauan">
+                <div class="label-cctv">📹 CCTV LIVE GERBANG SPPBE PT. MELON JAYA</div>
+                <div class="zona-pos" style="left: 5%; width: 25%;">1. GERBANG MASUK</div>
+                <div class="zona-pos" style="left: 35%; width: 30%; border-color: #fbbf24; color: #fbbf24;">2. POS 1 & CEK TABUNG</div>
+                <div class="zona-pos" style="left: 70%; width: 25%;">3. RUANG TUNGGU & ISI</div>
 
-        <div class="kartu-satpam">
-            <div class="avatar-satpam" id="ikonSatpam">👮‍♂️</div>
-            <div class="dialog-satpam" id="kataSatpam">"Siap komandan! Rapikeun tabung gas melonna ulah nepi ka bocor!"</div>
-        </div>
-
-        <div class="info-stats">
-            <div class="stat-box">
-                <small>SKOR RONDA</small>
-                <strong id="skor">0</strong>
+                <div class="truk-cctv" id="trukLive">
+                    🚚 <span id="platTruk">F 8812 SU</span>
+                </div>
             </div>
-            <div class="stat-box">
-                <small>BARIS RAPI</small>
-                <strong id="baris" style="color: #fbbf24;">0</strong>
+
+            <!-- 4 Meja Karyawan AI -->
+            <div class="grid-karyawan">
+                <!-- Agent 1: Satpam Gerbang -->
+                <div class="kartu-agent" id="agent1">
+                    <span class="status-badge" id="stat1">STANDBY</span>
+                    <div class="agent-header">
+                        <div class="agent-avatar">👮‍♂️</div>
+                        <div class="agent-info">
+                            <h3>AI-Ujang (Danru Pos 1)</h3>
+                            <div class="agent-role">Agen Penjaga Portal & Uang Kopi</div>
+                        </div>
+                    </div>
+                    <div class="balon-pikiran" id="chat1">
+                        "Nungguan truk agen gas datang bari ngawaskeun layar CCTV..."
+                    </div>
+                </div>
+
+                <!-- Agent 2: Pemeriksa Tabung -->
+                <div class="kartu-agent" id="agent2">
+                    <span class="status-badge" id="stat2">STANDBY</span>
+                    <div class="agent-header">
+                        <div class="agent-avatar">🕵️‍♀️</div>
+                        <div class="agent-info">
+                            <h3>AI-Nining (Scanner Tabung)</h3>
+                            <div class="agent-role">Agen Hitung & Cek Segel LPG 3kg</div>
+                        </div>
+                    </div>
+                    <div class="balon-pikiran" id="chat2">
+                        "Sensor kamera siap ngitung jumlah tabung melon dina bak truk."
+                    </div>
+                </div>
+
+                <!-- Agent 3: Admin Surat Jalan & Sopir -->
+                <div class="kartu-agent" id="agent3">
+                    <span class="status-badge" id="stat3">STANDBY</span>
+                    <div class="agent-header">
+                        <div class="agent-avatar">👷‍♂️</div>
+                        <div class="agent-info">
+                            <h3>AI-Asep (Koordinator Sopir)</h3>
+                            <div class="agent-role">Agen Arahkeun Sopir ka Ruang Tunggu</div>
+                        </div>
+                    </div>
+                    <div class="balon-pikiran" id="chat3">
+                        "Korsi ruang tunggu geus disiapkeun keur sopir nu ngantre."
+                    </div>
+                </div>
+
+                <!-- Agent 4: Warung Kopi Ruang Tunggu -->
+                <div class="kartu-agent" id="agent4">
+                    <span class="status-badge" id="stat4">STANDBY</span>
+                    <div class="agent-header">
+                        <div class="agent-avatar">🧕</div>
+                        <div class="agent-info">
+                            <h3>AI-Bi Ijah (Kantin Tunggu)</h3>
+                            <div class="agent-role">Agen Seduh Kopi Hideung & Gorengan</div>
+                        </div>
+                    </div>
+                    <div class="balon-pikiran" id="chat4">
+                        "Cai panas geus ngagolak, siap nyieun kopi keur sopir jeung satpam."
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Tombol Mouse Besar -->
-        <div class="kontrol-mouse">
-            <p>🖱️ TOMBOL KONTROL MOUSE</p>
-            <div class="grid-tombol">
-                <button class="btn-ctrl" onclick="geserKiri()">⬅️ Kiri</button>
-                <button class="btn-ctrl btn-putar" onclick="putarBalok()">🔄 Putar</button>
-                <button class="btn-ctrl" onclick="geserKanan()">Kanan ➡️</button>
-                <button class="btn-ctrl" style="grid-column: span 3; font-size: 14px; padding: 10px;" onclick="turunSatu()">⬇️ Turun Pelan</button>
-                <button class="btn-ctrl btn-jatuh" onclick="jatuhLangsung()">⚡ JATUHKAN LANGSUNG</button>
+        <!-- Kanan: Log Komunikasi Antar Karyawan AI -->
+        <div class="terminal-ai">
+            <div class="terminal-header">
+                <span>⚡ LOG KERJA KARYAWAN AI (AUTO)</span>
+                <span style="font-size: 11px; color: #64748b;">Real-time</span>
             </div>
-        </div>
-
-        <div class="bar-bawah">
-            <button class="btn-opsi" id="btnSuara" onclick="toggleSuara()">🔊 Suara: ON</button>
-            <button class="btn-opsi" style="background: #475569;" onclick="mulaiGame()">🔄 Ulangi</button>
+            <div class="log-list" id="logContainer"></div>
         </div>
     </div>
-</div>
 
 <script>
-    const canvas = document.getElementById('papanTetris');
-    const ctx = canvas.getContext('2d');
-    const KOLOM = 10;
-    const BARIS = 20;
-    const UKURAN = 30; // 10x30 = 300px, 20x30 = 600px
+    let trukCount = 0;
+    let kasPos1 = 0;
+    let suaraOn = true;
+    let tahap = 0;
 
-    // Tema Balok Realistis (Tabung Gas 3kg Hijau, Gas 12kg Biru, Alat Satpam)
-    const TEMA_BALOK = [
-        null,
-        { warna1: '#4ade80', warna2: '#15803d', border: '#bbf7d0', ikon: '🛢️', nama: 'Gas Melon 3kg' },   // I - Tabung Melon
-        { warna1: '#60a5fa', warna2: '#1d4ed8', border: '#bfdbfe', ikon: '🧯', nama: 'Tabung Biru' },     // J - Tabung Biru
-        { warna1: '#facc15', warna2: '#a16207', border: '#fef08a', ikon: '🔦', nama: 'Senter Ronda' },    // L - Senter Satpam
-        { warna1: '#f87171', warna2: '#b91c1c', border: '#fecaca', ikon: '🚨', nama: 'Sirine Pos' },      // O - Sirine
-        { warna1: '#c084fc', warna2: '#6b21a8', border: '#e9d5ff', ikon: '📻', nama: 'HT Satpam' },       // S - HT Walkie Talkie
-        { warna1: '#fb923c', warna2: '#c2410c', border: '#fed7aa', ikon: '🔒', nama: 'Gembok Gerbang' },  // T - Gembok
-        { warna1: '#2dd4bf', warna2: '#0f766e', border: '#99f6e4', ikon: '🪖', nama: 'Helm Satpam' }      // Z - Helm
-    ];
+    const daftarPlat = ["F 8812 SU", "F 9104 WY", "B 9921 KLA", "D 8411 XY", "F 8005 AB"];
+    const daftarSopir = ["Mang Udin", "Kang Dadang", "Bah Encep", "Mang Oded", "Kang Tatang"];
 
-    const BENTUK = [
-        [],
-        [[0,1,0,0],[0,1,0,0],[0,1,0,0],[0,1,0,0]], // I
-        [[2,0,0],[2,2,2],[0,0,0]],                 // J
-        [[0,0,3],[3,3,3],[0,0,0]],                 // L
-        [[4,4],[4,4]],                             // O
-        [[0,5,5],[5,5,0],[0,0,0]],                 // S
-        [[0,6,0],[6,6,6],[0,0,0]],                 // T
-        [[7,7,0],[0,7,7],[0,0,0]]                  // Z
-    ];
+    let platAktif = daftarPlat[0];
+    let sopirAktif = daftarSopir[0];
 
-    let papan = [];
-    let pemain = { pos: {x: 0, y: 0}, matrix: null, tipe: 1 };
-    let skor = 0;
-    let totalBaris = 0;
-    let gameBerjalan = false;
-    let suaraAktif = true;
-    let dropCounter = 0;
-    let dropInterval = 850; // Kecepatan turun santai biar enak diklik mouse
-    let lastTime = 0;
-
-    // Suara & Komentar Sunda Pak Satpam
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let audioCtx;
-
-    function bunyiNada(freq, tipe, durasi, delay = 0) {
-        if (!suaraAktif) return;
-        if (!audioCtx) audioCtx = new AudioCtx();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = tipe;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + durasi);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + delay);
-        osc.stop(audioCtx.currentTime + delay + durasi);
-    }
-
-    function ngomongSunda(teks) {
-        document.getElementById('kataSatpam').innerText = `"${teks}"`;
-        if (!suaraAktif || !('speechSynthesis' in window)) return;
+    function ngomongSunda(teks, pitch = 1.05) {
+        if (!suaraOn || !('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(teks);
         u.lang = 'id-ID';
-        u.pitch = 1.05;
-        u.rate = 1.05;
+        u.pitch = pitch;
+        u.rate = 1.08;
         window.speechSynthesis.speak(u);
     }
 
     function toggleSuara() {
-        suaraAktif = !suaraAktif;
+        suaraOn = !suaraOn;
         const btn = document.getElementById('btnSuara');
-        btn.innerText = suaraAktif ? '🔊 Suara: ON' : '🔇 Suara: OFF';
-        btn.style.background = suaraAktif ? '#0284c7' : '#475569';
+        btn.innerText = suaraOn ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+        btn.style.background = suaraOn ? '#059669' : '#475569';
     }
 
-    // Menggambar 1 Kotak Balok Efek 3D Realistis + Ikon
-    function gambarKotak3D(x, y, tipeId) {
-        const tema = TEMA_BALOK[tipeId];
-        const px = x * UKURAN;
-        const py = y * UKURAN;
-
-        // Gradasi 3D
-        const grad = ctx.createLinearGradient(px, py, px + UKURAN, py + UKURAN);
-        grad.addColorStop(0, tema.warna1);
-        grad.addColorStop(1, tema.warna2);
-
-        ctx.fillStyle = grad;
-        ctx.fillRect(px + 1, py + 1, UKURAN - 2, UKURAN - 2);
-
-        // Garis kilap atas & kiri (efek timbul)
-        ctx.strokeStyle = tema.border;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(px + 2, py + 2, UKURAN - 4, UKURAN - 4);
-
-        // Gambar ikon barang di tengah balok
-        ctx.font = '18px Segoe UI Emoji';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(tema.ikon, px + UKURAN / 2, py + UKURAN / 2 + 1);
+    function tambahLog(pengirim, pesan, jenis = '') {
+        const box = document.getElementById('logContainer');
+        const waktu = new Date().toLocaleTimeString('id-ID');
+        const item = document.createElement('div');
+        item.className = `log-item ${jenis}`;
+        item.innerHTML = `<span class="log-waktu">[${waktu}] ${pengirim}</span>${pesan}`;
+        box.prepend(item);
+        if (box.children.length > 20) box.lastChild.remove();
     }
 
-    function gambarPapan() {
-        // Latar grid halus
-        ctx.fillStyle = '#0b1120';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 1;
-        for (let r = 0; r < BARIS; r++) {
-            for (let c = 0; c < KOLOM; c++) {
-                ctx.strokeRect(c * UKURAN, r * UKURAN, UKURAN, UKURAN);
-            }
+    function setAgentAktif(nomor, statusTeks, pesanChat) {
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById('agent' + i).classList.remove('aktif-kerja');
+            document.getElementById('stat' + i).innerText = 'STANDBY';
         }
-
-        // Gambar balok yang sudah menumpuk
-        papan.forEach((row, y) => {
-            row.forEach((val, x) => {
-                if (val !== 0) gambarKotak3D(x, y, val);
-            });
-        });
-
-        // Gambar balok yang sedang jatuh
-        if (pemain.matrix) {
-            pemain.matrix.forEach((row, y) => {
-                row.forEach((val, x) => {
-                    if (val !== 0) gambarKotak3D(x + pemain.pos.x, y + pemain.pos.y, val);
-                });
-            });
-        }
+        const card = document.getElementById('agent' + nomor);
+        card.classList.add('aktif-kerja');
+        document.getElementById('stat' + nomor).innerText = statusTeks;
+        document.getElementById('chat' + nomor).innerText = `"${pesanChat}"`;
     }
 
-    function buatPapanKosong() {
-        return Array.from({ length: BARIS }, () => Array(KOLOM).fill(0));
-    }
+    // Siklus Kerja Otomatis 4 Karyawan AI (Berjalan terus tiap 4.5 detik)
+    function siklusKaryawanAI() {
+        const trukEl = document.getElementById('trukLive');
 
-    function tabrakan(papan, pemain) {
-        const m = pemain.matrix;
-        const o = pemain.pos;
-        for (let y = 0; y < m.length; ++y) {
-            for (let x = 0; x < m[y].length; ++x) {
-                if (m[y][x] !== 0 &&
-                   (papan[y + o.y] && papan[y + o.y][x + o.x]) !== 0) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
+        if (tahap === 0) {
+            // Truk baru datang di Gerbang Masuk
+            platAktif = daftarPlat[Math.floor(Math.random() * daftarPlat.length)];
+            sopirAktif = daftarSopir[Math.floor(Math.random() * daftarSopir.length)];
+            document.getElementById('platTruk').innerText = platAktif;
 
-    function gabungKePapan() {
-        pemain.matrix.forEach((row, y) => {
-            row.forEach((val, x) => {
-                if (val !== 0) {
-                    papan[y + pemain.pos.y][x + pemain.pos.x] = val;
-                }
-            });
-        });
-    }
+            trukEl.style.transition = 'none';
+            trukEl.style.left = '-140px';
+            setTimeout(() => {
+                trukEl.style.transition = 'left 1.8s ease-in-out';
+                trukEl.style.left = '12%';
+            }, 50);
 
-    function bersihkanBaris() {
-        let jumlahBarisHapus = 0;
-        outer: for (let y = papan.length - 1; y >= 0; --y) {
-            for (let x = 0; x < papan[y].length; ++x) {
-                if (papan[y][x] === 0) continue outer;
-            }
-            const row = papan.splice(y, 1)[0].fill(0);
-            papan.unshift(row);
-            ++y;
-            jumlahBarisHapus++;
-        }
+            const msg = `Truk ${platAktif} supirna ${sopirAktif} kakara nepi gerbang! Siapkeun palang!`;
+            setAgentAktif(1, 'DETEKSI TRUK', msg);
+            tambahLog('AI-Ujang (Pos 1)', msg);
+            ngomongSunda(`Truk ${sopirAktif} nepi gerbang, siapkeun palang!`);
+            tahap = 1;
 
-        if (jumlahBarisHapus > 0) {
-            const poinTambah = jumlahBarisHapus * 100 * jumlahBarisHapus;
-            skor += poinTambah;
-            totalBaris += jumlahBarisHapus;
-            document.getElementById('skor').innerText = skor;
-            document.getElementById('baris').innerText = totalBaris;
+        } else if (tahap === 1) {
+            // Truk maju ke Pos 1, AI-Nining hitung tabung
+            trukEl.style.left = '42%';
+            const jmlTabung = 560;
+            const msg = `Keur ngitung tabung melon di truk ${platAktif}... Hasil scan: ${jmlTabung} tabung pas, segel aman!`;
+            setAgentAktif(2, 'CEK TABUNG', msg);
+            tambahLog('AI-Nining (Scanner)', msg);
+            ngomongSunda("Tabung melonna geus diitung, lima ratus genep puluh aman!");
+            tahap = 2;
 
-            // Efek suara & komentar Pak Satpam
-            [523, 659, 784, 1046].forEach((f, i) => bunyiNada(f, 'triangle', 0.15, i * 0.08));
-            document.getElementById('ikonSatpam').innerText = '🤩';
-            const ucapan = jumlahBarisHapus >= 2
-                ? "Edan euy sakaligus loba! Tabung gasna langsung dikirim ka warung!"
-                : "Mantap kang! Tabung gas melonna geus rapi berbaris!";
-            ngomongSunda(ucapan);
+        } else if (tahap === 2) {
+            // AI-Ujang minta uang kopi ke sopir
+            const tips = 5000;
+            kasPos1 += tips;
+            document.getElementById('kasKopi').innerText = `Rp ${kasPos1.toLocaleString('id-ID')}`;
+
+            const msg = `Beres cek tabung! Cek ka ${sopirAktif}: 'Mang, aya keur kopi hideung mah?' Alhamdulillah cair Rp 5.000!`;
+            setAgentAktif(1, 'MINTA UANG KOPI', msg);
+            tambahLog('AI-Ujang (Pos 1)', msg, 'uang');
+            ngomongSunda(`Cik atuh ${sopirAktif}, aya keur kopi hideung mah? Mantap cair lima rebu!`, 1.15);
+            tahap = 3;
+
+        } else if (tahap === 3) {
+            // AI-Asep & AI-Bi Ijah arahkan sopir ke Ruang Tunggu
+            trukEl.style.left = '75%';
+            const msgAsep = `${sopirAktif} geus turun tina truk, diarahkeun ka Ruang Tunggu bari nungguan antrean eusi gas.`;
+            setAgentAktif(3, 'ARAHKAN SOPIR', msgAsep);
+            document.getElementById('chat4').innerText = `"Mangga ${sopirAktif}, kopi hideung jeung bala-bala haneut geus siap di meja!"`;
+            tambahLog('AI-Asep & Bi Ijah', `${sopirAktif} ngantosan di Ruang Tunggu bari ngopi.`, 'kopi');
+            ngomongSunda(`Sok ${sopirAktif} ngantosan heula di ruang tunggu bari ngopi!`);
+            tahap = 4;
+
+        } else if (tahap === 4) {
+            // Truk selesai & keluar area
+            trukEl.style.left = '115%';
+            trukCount++;
+            document.getElementById('totalTruk').innerText = trukCount;
+
+            const msg = `Pengisian truk ${platAktif} beres! ${sopirAktif} geus pamit balik ka pangkalan.`;
+            setAgentAktif(4, 'SELESAI ANTRE', msg);
+            tambahLog('Sistem SPPBE AI', `Truk #${trukCount} (${platAktif}) selesai diproses otomatis.`);
+            tahap = 0;
         }
     }
 
-    function balokBaru() {
-        const idAcak = Math.floor(Math.random() * 7) + 1;
-        pemain.tipe = idAcak;
-        pemain.matrix = BENTUK[idAcak].map(row => [...row]);
-        pemain.pos.y = 0;
-        pemain.pos.x = Math.floor(KOLOM / 2) - Math.floor(pemain.matrix[0].length / 2);
+    // Tombol Interaksi Bos (1x Klik Mouse)
+    function sidakBos() {
+        setAgentAktif(1, 'SIDAK BOS!', "SIAP BOS! Kabeh karyawan AI keur digawe jujur, kas kopi aman terkendali!");
+        tambahLog('📢 PERINTAH BOS', 'Juragan Bos ngalakukeun sidak mendadak ka Pos 1!', 'uang');
+        ngomongSunda("Siap Bos! Kabeh karyawan AI keur digawe rajin pisan!", 1.2);
+    }
 
-        if (tabrakan(papan, pemain)) {
-            gameBerjalan = false;
-            document.getElementById('ikonSatpam').innerText = '😱';
-            document.getElementById('judulOverlay').innerText = 'RUNGKAD POS SATPAMNA!';
-            document.getElementById('teksOverlay').innerText = `Tabung gasna numpuk ka luhur! Skor akhir ronda: ${skor}`;
-            document.getElementById('layarOverlay').style.display = 'flex';
-            bunyiNada(250, 'sawtooth', 0.25, 0);
-            bunyiNada(180, 'sawtooth', 0.4, 0.2);
-            ngomongSunda("Hakan ku sia! Tabung gasna numpuk ka luhur, rungkad pos satpamna!");
+    function traktirKopi() {
+        tambahLog('☕ TRAKTIR BOS', 'Juragan Bos ngirim bonus kopi + gorengan keur 4 karyawan AI!', 'kopi');
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById('chat' + i).innerText = `"Hatur nuhun Bos kopina! Semangat kerja AI naek 200%!"`;
         }
+        ngomongSunda("Hatur nuhun Bos kopina! Karyawan AI makin gacor digawe na!", 1.15);
     }
 
-    // Fungsi Kontrol Mouse & Keyboard
-    function geserKiri() {
-        if (!gameBerjalan) return;
-        pemain.pos.x--;
-        if (tabrakan(papan, pemain)) pemain.pos.x++;
-        else bunyiNada(300, 'sine', 0.04);
-        gambarPapan();
-    }
-
-    function geserKanan() {
-        if (!gameBerjalan) return;
-        pemain.pos.x++;
-        if (tabrakan(papan, pemain)) pemain.pos.x--;
-        else bunyiNada(300, 'sine', 0.04);
-        gambarPapan();
-    }
-
-    function turunSatu() {
-        if (!gameBerjalan) return;
-        pemain.pos.y++;
-        if (tabrakan(papan, pemain)) {
-            pemain.pos.y--;
-            gabungKePapan();
-            bunyiNada(180, 'triangle', 0.08);
-            bersihkanBaris();
-            balokBaru();
-        }
-        dropCounter = 0;
-        gambarPapan();
-    }
-
-    function jatuhLangsung() {
-        if (!gameBerjalan) return;
-        while (!tabrakan(papan, pemain)) {
-            pemain.pos.y++;
-        }
-        pemain.pos.y--;
-        gabungKePapan();
-        bunyiNada(150, 'square', 0.1);
-        bersihkanBaris();
-        balokBaru();
-        dropCounter = 0;
-        gambarPapan();
-    }
-
-    function putarMatrix(matrix) {
-        for (let y = 0; y < matrix.length; ++y) {
-            for (let x = 0; x < y; ++x) {
-                [matrix[x][y], matrix[y][x]] = [matrix[y][x], matrix[x][y]];
-            }
-        }
-        matrix.forEach(row => row.reverse());
-    }
-
-    function putarBalok() {
-        if (!gameBerjalan) return;
-        const posAwal = pemain.pos.x;
-        let offset = 1;
-        putarMatrix(pemain.matrix);
-        while (tabrakan(papan, pemain)) {
-            pemain.pos.x += offset;
-            offset = -(offset + (offset > 0 ? 1 : -1));
-            if (offset > pemain.matrix[0].length) {
-                // Batal putar kalau mentok dinding
-                putarMatrix(pemain.matrix);
-                putarMatrix(pemain.matrix);
-                putarMatrix(pemain.matrix);
-                pemain.pos.x = posAwal;
-                return;
-            }
-        }
-        bunyiNada(450, 'sine', 0.05);
-        gambarPapan();
-    }
-
-    function updateLoop(time = 0) {
-        if (!gameBerjalan) return;
-        const deltaTime = time - lastTime;
-        lastTime = time;
-        dropCounter += deltaTime;
-        if (dropCounter > dropInterval) {
-            turunSatu();
-        }
-        gambarPapan();
-        requestAnimationFrame(updateLoop);
-    }
-
-    function mulaiGame() {
-        papan = buatPapanKosong();
-        skor = 0;
-        totalBaris = 0;
-        document.getElementById('skor').innerText = '0';
-        document.getElementById('baris').innerText = '0';
-        document.getElementById('ikonSatpam').innerText = '👮‍♂️';
-        document.getElementById('layarOverlay').style.display = 'none';
-        gameBerjalan = true;
-        balokBaru();
-        ngomongSunda("Siap komandan! Rapikeun tabung gas melonna!");
-        lastTime = performance.now();
-        updateLoop();
-    }
-
-    // Dukungan Keyboard Opsional
-    document.addEventListener('keydown', event => {
-        if (!gameBerjalan) return;
-        if (event.key === 'ArrowLeft') geserKiri();
-        else if (event.key === 'ArrowRight') geserKanan();
-        else if (event.key === 'ArrowDown') turunSatu();
-        else if (event.key === 'ArrowUp') putarBalok();
-        else if (event.key === ' ') jatuhLangsung();
-    });
-
-    papan = buatPapanKosong();
-    gambarPapan();
+    // Jalankan pertama kali lalu ulang otomatis tiap 4.8 detik
+    tambahLog('Sistem Antigravity', '4 Agen Karyawan AI SPPBE berhasil diaktifkan. Mode tonton otomatis berjalan...');
+    setTimeout(siklusKaryawanAI, 1000);
+    setInterval(siklusKaryawanAI, 4800);
 </script>
 
 </body>
