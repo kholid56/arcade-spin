@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARCADE SPIN SUNDA - 24 Games Edition</title>
+    <title>ARCADE SPIN SUNDA - Grid 6x5 Tumble Edition</title>
     <style>
         * {
             box-sizing: border-box;
@@ -270,31 +270,32 @@
             text-overflow: ellipsis;
         }
 
-        /* Pop-up Modal Mesin Slot */
+        /* Pop-up Modal Mesin Slot 6x5 */
         .modal-overlay {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.88);
+            background: rgba(0, 0, 0, 0.9);
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            padding: 10px;
         }
         .mesin-slot {
-            background: #1e1e2e;
+            background: linear-gradient(180deg, #1e1b4b, #1e1e2e);
             border: 3px solid #f59e0b;
             border-radius: 16px;
-            padding: 25px;
+            padding: 18px;
             text-align: center;
-            width: 92%;
-            max-width: 400px;
+            width: 100%;
+            max-width: 580px;
             position: relative;
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.35);
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.45);
         }
         .mesin-slot.jackpot-shake {
-            animation: getar 0.4s ease-in-out 2;
+            animation: getar 0.35s ease-in-out 2;
             border-color: #10b981;
-            box-shadow: 0 0 40px rgba(16, 185, 129, 0.8);
+            box-shadow: 0 0 45px rgba(16, 185, 129, 0.9);
         }
         @keyframes getar {
             0%, 100% { transform: translateX(0); }
@@ -303,46 +304,75 @@
         }
         .close-modal {
             position: absolute;
-            top: 12px;
+            top: 10px;
             right: 16px;
             color: #aaa;
-            font-size: 24px;
+            font-size: 26px;
             cursor: pointer;
             font-weight: bold;
         }
-        .gulungan {
+        .status-bar-game {
             display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 18px 0;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 13px;
+            border: 1px solid #3f3f46;
         }
-        .kotak-slot {
-            background: #2a2a3c;
-            border: 2px solid #555;
-            border-radius: 10px;
-            width: 90px;
-            height: 90px;
+        /* Grid 6 Kolom x 5 Baris (30 Kotak) */
+        .papan-6x5 {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            background: #0f172a;
+            padding: 10px;
+            border-radius: 12px;
+            border: 2px solid #d97706;
+            margin-bottom: 12px;
+        }
+        .sel-grid {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            height: 56px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 44px;
-            transition: transform 0.1s;
+            font-size: 30px;
+            user-select: none;
+            transition: transform 0.15s, background-color 0.2s;
+            position: relative;
         }
-        .kotak-slot.goyang {
-            border-color: #f59e0b;
-            transform: scale(1.05);
+        .sel-grid.pecah {
+            background-color: #f59e0b !important;
+            border-color: #fef08a !important;
+            transform: scale(1.15);
+            box-shadow: 0 0 15px #fbbf24;
+            z-index: 2;
         }
+        .sel-grid.pengali {
+            background: radial-gradient(circle, #7e22ce, #3b0764);
+            border: 2px solid #e879f9;
+            font-size: 16px;
+            font-weight: 900;
+            color: #fef08a;
+            text-shadow: 0 0 6px #d946ef;
+        }
+
         .bet-selector {
             display: flex;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
         }
         .bet-btn {
             background: #2a2a3c;
             border: 1px solid #555;
             color: #ddd;
-            padding: 6px 12px;
+            padding: 7px 12px;
             border-radius: 8px;
             font-size: 12px;
             font-weight: bold;
@@ -363,27 +393,29 @@
         }
 
         .btn-putar {
-            background: linear-gradient(180deg, #f59e0b, #d97706);
+            background: linear-gradient(180deg, #10b981, #059669);
             border: none;
-            color: #000;
+            color: #fff;
             font-weight: 900;
             font-size: 16px;
-            padding: 15px;
+            padding: 14px;
             border-radius: 50px;
             cursor: pointer;
             width: 100%;
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            letter-spacing: 0.5px;
         }
         .btn-putar:disabled {
             background: #555;
             color: #888;
             box-shadow: none;
+            cursor: not-allowed;
         }
         .info-menang {
-            margin-top: 15px;
-            font-size: 15px;
+            margin-top: 10px;
+            font-size: 14px;
             color: #fbbf24;
-            min-height: 45px;
+            min-height: 36px;
             font-weight: bold;
             display: flex;
             align-items: center;
@@ -410,6 +442,7 @@
             .container { flex-direction: column; }
             .sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
             .provider-btn { white-space: nowrap; }
+            .sel-grid { height: 46px; font-size: 24px; }
         }
     </style>
 </head>
@@ -425,20 +458,19 @@
         </div>
     </div>
 
-    <!-- Running Text Gosip Sultan -->
+    <!-- Running Text Gosip Warkop -->
     <div class="marquee-bar">
         <div class="marquee-text">
             🔥 INFO SULTAN WARKOP: Mang Ujang kakara menang Sketer 50.000 Poin bari ngopi hideung! &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
-            😂 PERINGATAN: Nu eleh ulah banting HP, ieu mah poin gratisan bro! &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
-            ⚡ GACOR PISAN: Gates of Olympus keur bageur mere petir mang Udin! &nbsp;&nbsp;&bull;&nbsp;&nbsp;
-            🐉 MAHJONG WAYS: Naga hejo kakara kaluar di layar Mang Dadang!
+            ⚡ SISTEM BARU 6x5 RUNTUH: Minimal 8 simbol kembar langsung pecah + petir pengali! &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
+            😂 PERINGATAN: Nu eleh ulah banting mouse, ieu mah poin gratisan bro!
         </div>
     </div>
 
     <!-- Navigasi Utama -->
     <div class="navbar">
         <div class="nav-item">🏠 BERANDA</div>
-        <div class="nav-item active">🎰 ARCADE SPIN (24)</div>
+        <div class="nav-item active">🎰 ARCADE SPIN 6x5 (24)</div>
         <div class="nav-item">🎲 DADU ACAK</div>
         <div class="nav-item">💎 KOLEKSI PERMATA</div>
         <div class="nav-item">🏆 PAPAN SKOR</div>
@@ -492,106 +524,113 @@
         </div>
     </div>
 
-    <!-- Modal Pop-up Mesin Slot -->
+    <!-- Modal Pop-up Mesin Slot 6x5 Runtuh -->
     <div class="modal-overlay" id="modalGame">
         <div class="mesin-slot" id="boxMesin">
             <span class="close-modal" onclick="tutupGame()">×</span>
-            <h2 id="judulGameModal" style="color: #f59e0b; font-size: 20px;">Nama Game</h2>
-            <p id="studioGameModal" style="font-size: 11px; color: #38bdf8; margin-top: 2px; font-weight: bold;">STUDIO</p>
-            <p style="font-size: 13px; color: #aaa; margin-top: 4px;">Poin Virtual: <strong id="poinModal" style="color: #10b981;">100.000</strong></p>
+            <h2 id="judulGameModal" style="color: #f59e0b; font-size: 19px;">Gates of Olympus 1000</h2>
+            <p id="studioGameModal" style="font-size: 11px; color: #38bdf8; font-weight: bold;">PRAGMATIC ARCADE • MINIMAL 8 KEMBAR PECAH</p>
             
-            <div class="gulungan">
-                <div class="kotak-slot" id="s1">🍒</div>
-                <div class="kotak-slot" id="s2">🍋</div>
-                <div class="kotak-slot" id="s3">🍇</div>
+            <div class="status-bar-game">
+                <span>Saldo: <strong id="poinModal" style="color: #10b981;">100.000</strong></span>
+                <span>Total Pengali: <strong id="totalPengali" style="color: #e879f9;">1x</strong></span>
+                <span>Menang: <strong id="menangPutaran" style="color: #fbbf24;">0</strong></span>
             </div>
+            
+            <!-- Papan 6x5 (30 Kotak) -->
+            <div class="papan-6x5" id="papanGrid"></div>
 
             <!-- Pilihan Taruhan -->
             <div class="bet-selector">
-                <button class="bet-btn active" onclick="pilihBet(100, this)">100 Poin</button>
+                <button class="bet-btn active" onclick="pilihBet(200, this)">200 Poin</button>
                 <button class="bet-btn" onclick="pilihBet(1000, this)">1.000 Poin</button>
                 <button class="bet-btn" onclick="pilihBet(5000, this)">5.000 Poin</button>
                 <button class="bet-btn all-in" onclick="pilihBet('ALL', this)">🔥 ALL IN</button>
             </div>
 
-            <button class="btn-putar" id="btnPutar" onclick="putarSlot()">PUTAR (100 Poin)</button>
-            <div class="info-menang" id="infoMenang">Klik Putar untuk mulai!</div>
+            <button class="btn-putar" id="btnPutar" onclick="mulaiPutaran()">🔄 PUTAR GRID 6x5 (200 Poin)</button>
+            <div class="info-menang" id="infoMenang">8 simbol kembar di mana saja langsung pecah & runtuh!</div>
         </div>
     </div>
 
     <script>
-        // 24 Judul Game Lengkap
+        // 24 Judul Game Lengkap (6 Simbol per Game agar Pas untuk Grid 6x5)
         const daftarGame = [
-            // Pragmatic Arcade (6 Game)
-            { nama: "Gates of Olympus 1000", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "⚡", warna: "linear-gradient(135deg, #2563eb, #1e3a8a)", simbol: ['⚡', '👑', '⏳', '💍', '🏆'] },
-            { nama: "Sweet Bonanza Xmas", studio: "Pragmatic Arcade", tag: "Buah & Permen", ikon: "🍭", warna: "linear-gradient(135deg, #ec4899, #8b5cf6)", simbol: ['🍭', '🍒', '🍉', '🍇', '🍓'] },
-            { nama: "Starlight Princess", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "🌟", warna: "linear-gradient(135deg, #f43f5e, #be185d)", simbol: ['🌟', '💖', '🌙', '☀️', '👑'] },
-            { nama: "Sugar Rush 1000", studio: "Pragmatic Arcade", tag: "Buah & Permen", ikon: "🍬", warna: "linear-gradient(135deg, #fb7185, #f97316)", simbol: ['🍬', '🍩', '🧁', '🍓', '🍍'] },
-            { nama: "Big Bass Bonanza", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "🎣", warna: "linear-gradient(135deg, #0284c7, #0f766e)", simbol: ['🎣', '🐟', '🚤', '🧰', '💰'] },
-            { nama: "Zeus vs Hades Gods", studio: "Pragmatic Arcade", tag: "Naga & Dewa", ikon: "🔥", warna: "linear-gradient(135deg, #dc2626, #1d4ed8)", simbol: ['⚡', '🔥', '🛡️', '⚔️', '🏛️'] },
+            // Pragmatic Arcade
+            { nama: "Gates of Olympus 1000", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "⚡", warna: "linear-gradient(135deg, #2563eb, #1e3a8a)", simbol: ['👑', '⏳', '💍', '🏆', '💎', '🔷'] },
+            { nama: "Sweet Bonanza Xmas", studio: "Pragmatic Arcade", tag: "Buah & Permen", ikon: "🍭", warna: "linear-gradient(135deg, #ec4899, #8b5cf6)", simbol: ['🍭', '❤️', '🍇', '🍉', '🍎', '🍌'] },
+            { nama: "Starlight Princess", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "🌟", warna: "linear-gradient(135deg, #f43f5e, #be185d)", simbol: ['🌟', '💖', '🌙', '☀️', '👑', '💎'] },
+            { nama: "Sugar Rush 1000", studio: "Pragmatic Arcade", tag: "Buah & Permen", ikon: "🍬", warna: "linear-gradient(135deg, #fb7185, #f97316)", simbol: ['🍬', '🍩', '🧁', '🍓', '🍍', '🧸'] },
+            { nama: "Big Bass Bonanza", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "🎣", warna: "linear-gradient(135deg, #0284c7, #0f766e)", simbol: ['🎣', '🐟', '🚤', '🧰', '💰', '🦞'] },
+            { nama: "Zeus vs Hades Gods", studio: "Pragmatic Arcade", tag: "Naga & Dewa", ikon: "🔥", warna: "linear-gradient(135deg, #dc2626, #1d4ed8)", simbol: ['⚡', '🔥', '🛡️', '⚔️', '🏛️', '🦅'] },
 
-            // PG Arcade (5 Game)
-            { nama: "Mahjong Ways 2", studio: "PG Arcade", tag: "Mega Hot", ikon: "🀄", warna: "linear-gradient(135deg, #16a34a, #065f46)", simbol: ['🀄', '🐉', '🧧', '🪙', '🎋'] },
-            { nama: "Wild Bandito", studio: "PG Arcade", tag: "Mega Hot", ikon: "💀", warna: "linear-gradient(135deg, #9333ea, #4c1d95)", simbol: ['💀', '🎸', '🤠', '🌵', '💰'] },
-            { nama: "Lucky Neko", studio: "PG Arcade", tag: "Naga & Dewa", ikon: "🐱", warna: "linear-gradient(135deg, #f59e0b, #b45309)", simbol: ['🐱', '🍣', '🏮', '🔔', '🪙'] },
-            { nama: "Treasures of Aztec", studio: "PG Arcade", tag: "Naga & Dewa", ikon: "🗿", warna: "linear-gradient(135deg, #059669, #115e59)", simbol: ['🗿', '💎', '🐍', '☀️', '🏺'] },
-            { nama: "Cocktail Nights", studio: "PG Arcade", tag: "Buah & Permen", ikon: "🍹", warna: "linear-gradient(135deg, #db2777, #701a75)", simbol: ['🍹', '🍋', '🍒', '🍇', '🥂'] },
+            // PG Arcade
+            { nama: "Mahjong Ways 2", studio: "PG Arcade", tag: "Mega Hot", ikon: "🀄", warna: "linear-gradient(135deg, #16a34a, #065f46)", simbol: ['🀄', '🐉', '🧧', '🪙', '🎋', '🀅'] },
+            { nama: "Wild Bandito", studio: "PG Arcade", tag: "Mega Hot", ikon: "💀", warna: "linear-gradient(135deg, #9333ea, #4c1d95)", simbol: ['💀', '🎸', '🤠', '🌵', '💰', '🥃'] },
+            { nama: "Lucky Neko", studio: "PG Arcade", tag: "Naga & Dewa", ikon: "🐱", warna: "linear-gradient(135deg, #f59e0b, #b45309)", simbol: ['🐱', '🍣', '🏮', '🔔', '🪙', ' fans'] },
+            { nama: "Treasures of Aztec", studio: "PG Arcade", tag: "Naga & Dewa", ikon: "🗿", warna: "linear-gradient(135deg, #059669, #115e59)", simbol: ['🗿', '💎', '🐍', '☀️', '🏺', '🐆'] },
+            { nama: "Cocktail Nights", studio: "PG Arcade", tag: "Buah & Permen", ikon: "🍹", warna: "linear-gradient(135deg, #db2777, #701a75)", simbol: ['🍹', '🍋', '🍒', '🍇', '🥂', '🍸'] },
 
-            // Jili Spin (4 Game)
-            { nama: "Super Ace Deluxe", studio: "Jili Spin", tag: "Mega Hot", ikon: "♠️", warna: "linear-gradient(135deg, #eab308, #854d0e)", simbol: ['♠️', '♥️', '♣️', '♦️', '👑'] },
-            { nama: "Fortune Gems 3", studio: "Jili Spin", tag: "Naga & Dewa", ikon: "💎", warna: "linear-gradient(135deg, #06b6d4, #155e75)", simbol: ['💎', '💠', '🔷', '🔮', '✨'] },
-            { nama: "Boxing King", studio: "Jili Spin", tag: "Mega Hot", ikon: "🥊", warna: "linear-gradient(135deg, #ef4444, #7f1d1d)", simbol: ['🥊', '🏆', '🔔', '💪', '🔥'] },
-            { nama: "Golden Empire", studio: "Jili Spin", tag: "Naga & Dewa", ikon: "👑", warna: "linear-gradient(135deg, #d97706, #78350f)", simbol: ['👑', '🏛️', '🦅', '💰', '☀️'] },
+            // Jili Spin
+            { nama: "Super Ace Deluxe", studio: "Jili Spin", tag: "Mega Hot", ikon: "♠️", warna: "linear-gradient(135deg, #eab308, #854d0e)", simbol: ['♠️', '♥️', '♣️', '♦️', '👑', '🃏'] },
+            { nama: "Fortune Gems 3", studio: "Jili Spin", tag: "Naga & Dewa", ikon: "💎", warna: "linear-gradient(135deg, #06b6d4, #155e75)", simbol: ['💎', '💠', '🔷', '🔮', '✨', '👑'] },
+            { nama: "Boxing King", studio: "Jili Spin", tag: "Mega Hot", ikon: "🥊", warna: "linear-gradient(135deg, #ef4444, #7f1d1d)", simbol: ['🥊', '🏆', '🔔', '💪', '🔥', '🩳'] },
+            { nama: "Golden Empire", studio: "Jili Spin", tag: "Naga & Dewa", ikon: "👑", warna: "linear-gradient(135deg, #d97706, #78350f)", simbol: ['👑', '🏛️', '🦅', '💰', '☀️', '🗿'] },
 
-            // Habanero Fun (3 Game)
-            { nama: "Koi Gate", studio: "Habanero Fun", tag: "Naga & Dewa", ikon: "🐟", warna: "linear-gradient(135deg, #0ea5e9, #1e40af)", simbol: ['🐟', '🐉', '🌊', '🪷', '🪙'] },
-            { nama: "Hot Hot Fruit", studio: "Habanero Fun", tag: "Buah & Permen", ikon: "🍉", warna: "linear-gradient(135deg, #e11d48, #9f1239)", simbol: ['🍉', '🍒', '🍋', '🍊', '7️⃣'] },
-            { nama: "Fa Cai Shen Deluxe", studio: "Habanero Fun", tag: "Naga & Dewa", ikon: "🧧", warna: "linear-gradient(135deg, #dc2626, #991b1b)", simbol: ['🧧', '🏮', '🐉', '🪙', '🦁'] },
+            // Habanero Fun
+            { nama: "Koi Gate", studio: "Habanero Fun", tag: "Naga & Dewa", ikon: "🐟", warna: "linear-gradient(135deg, #0ea5e9, #1e40af)", simbol: ['🐟', '🐉', '🌊', '🪷', '🪙', '🎋'] },
+            { nama: "Hot Hot Fruit", studio: "Habanero Fun", tag: "Buah & Permen", ikon: "🍉", warna: "linear-gradient(135deg, #e11d48, #9f1239)", simbol: ['🍉', '🍒', '🍋', '🍊', '7️⃣', '🍇'] },
+            { nama: "Fa Cai Shen Deluxe", studio: "Habanero Fun", tag: "Naga & Dewa", ikon: "🧧", warna: "linear-gradient(135deg, #dc2626, #991b1b)", simbol: ['🧧', '🏮', '🐉', '🪙', '🦁', '🍑'] },
 
-            // NoLimit Arcade (3 Game)
-            { nama: "Mental Arcade", studio: "NoLimit Arcade", tag: "Mega Hot", ikon: "🧠", warna: "linear-gradient(135deg, #4b5563, #111827)", simbol: ['🧠', '⚡', '🔬', '🗝️', '👁️'] },
-            { nama: "Tombstone RIP", studio: "NoLimit Arcade", tag: "Mega Hot", ikon: "🤠", warna: "linear-gradient(135deg, #92400e, #451a03)", simbol: ['🤠', '🐎', '🔫', '💰', '⭐'] },
-            { nama: "Fire in the Hole", studio: "NoLimit Arcade", tag: "Naga & Dewa", ikon: "🧨", warna: "linear-gradient(135deg, #ea580c, #7c2d12)", simbol: ['🧨', '⛏️', '💎', '🏮', '💰'] },
+            // NoLimit Arcade
+            { nama: "Mental Arcade", studio: "NoLimit Arcade", tag: "Mega Hot", ikon: "🧠", warna: "linear-gradient(135deg, #4b5563, #111827)", simbol: ['🧠', '⚡', '🔬', '🗝️', '👁️', '💀'] },
+            { nama: "Tombstone RIP", studio: "NoLimit Arcade", tag: "Mega Hot", ikon: "🤠", warna: "linear-gradient(135deg, #92400e, #451a03)", simbol: ['🤠', '🐎', '🔫', '💰', '⭐', '🌵'] },
+            { nama: "Fire in the Hole", studio: "NoLimit Arcade", tag: "Naga & Dewa", ikon: "🧨", warna: "linear-gradient(135deg, #ea580c, #7c2d12)", simbol: ['🧨', '⛏️', '💎', '🏮', '💰', '🥾'] },
 
-            // Micro Classic (3 Game)
-            { nama: "777 Mega Deluxe", studio: "Micro Classic", tag: "Buah & Permen", ikon: "7️⃣", warna: "linear-gradient(135deg, #f59e0b, #92400e)", simbol: ['7️⃣', '🔔', '🍒', '🍋', '🍀'] },
-            { nama: "Lucky Twins Wilds", studio: "Micro Classic", tag: "Naga & Dewa", ikon: "🎎", warna: "linear-gradient(135deg, #e11d48, #be123c)", simbol: ['🎎', '🧧', '🪙', '🏮', '🐉'] },
-            { nama: "Break Away Classic", studio: "Micro Classic", tag: "Buah & Permen", ikon: "🏒", warna: "linear-gradient(135deg, #3b82f6, #1e40af)", simbol: ['🏒', '🏆', '🥇', '⚡', '🔥'] }
+            // Micro Classic
+            { nama: "777 Mega Deluxe", studio: "Micro Classic", tag: "Buah & Permen", ikon: "7️⃣", warna: "linear-gradient(135deg, #f59e0b, #92400e)", simbol: ['7️⃣', '🔔', '🍒', '🍋', '🍀', '💎'] },
+            { nama: "Lucky Twins Wilds", studio: "Micro Classic", tag: "Naga & Dewa", ikon: "🎎", warna: "linear-gradient(135deg, #e11d48, #be123c)", simbol: ['🎎', '🧧', '🪙', '🏮', '🐉', '🧨'] },
+            { nama: "Break Away Classic", studio: "Micro Classic", tag: "Buah & Permen", ikon: "🏒", warna: "linear-gradient(135deg, #3b82f6, #1e40af)", simbol: ['🏒', '🏆', '🥇', '⚡', '🔥', '🥅'] }
         ];
 
         // Celetukan Sunda Kocak
         const kataMenangBesar = [
-            "Hore sia menang! Sketer lebok ku sia, mantap pisan!",
-            "Edan euy jackpot! Cik atuh meuli gorengan jeung kopi!",
-            "Gacor kang! Kakek Zeus geus turun tangan mere rezeki!",
+            "Hore sia menang! Sketer lebok ku sia, petirna nyamber mantap pisan!",
+            "Edan euy pecah beruntun! Cik atuh meuli gorengan jeung kopi!",
+            "Gacor kang! Kakek Zeus geus ngangkat leungeun mere rezeki!",
             "Alhamdulillah sultan dadakan! Lebok tah poin loba!"
         ];
 
         const kataMenangKecil = [
-            "Lumayan bro, menang saeutik, lanjutkeun!",
-            "Asik balik modal, ulah waka eureun!",
+            "Lumayan bro, pecah saeutik, lanjutkeun!",
+            "Asik aya nu pecah, ulah waka eureun!",
             "Cukup keur meuli cireng mah ieu, gas terus!"
         ];
 
         const kataKalah = [
-            "Hakan ku sia, rungkad deui wae! Coba deui bro!",
-            "Aduh euy, poinna ngapung ka langit! Ngopi heula ngarah tenang!",
-            "Rungkad bosku! Geus bejakeun ulah nekat teuing!",
-            "Zonk deui wae! Sabar bro, nu penting mah hiburan!"
+            "Hakan ku sia, euweuh nu pecah! Coba deui bro!",
+            "Aduh euy, rungkad deui wae! Ngopi heula ngarah tenang!",
+            "Zonk bosku! Geus bejakeun ulah nekat teuing!",
+            "Teu acan hoki bro, pencet deui tombol putarna!"
         ];
 
         let poin = 100000;
-        let modeBet = 100;
-        let simbolAktif = ['🍒', '🍋', '🍇'];
+        let modeBet = 200;
+        let simbolAktif = ['👑', '⏳', '💍', '🏆', '💎', '🔷'];
         let sedangBerputar = false;
         let suaraAktif = true;
+        let gridData = []; // Menyimpan 30 item grid (6x5)
 
         function formatAngka(angka) {
-            return angka.toLocaleString('id-ID');
+            return Math.floor(angka).toLocaleString('id-ID');
         }
 
         function pilihAcak(arrayKata) {
             return arrayKata[Math.floor(Math.random() * arrayKata.length)];
+        }
+
+        function jeda(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
         }
 
         // Efek Suara Arkade
@@ -605,7 +644,7 @@
             const gain = audioCtx.createGain();
             osc.type = tipe;
             osc.frequency.setValueAtTime(frekuensi, audioCtx.currentTime + waktuMulai);
-            gain.gain.setValueAtTime(0.15, audioCtx.currentTime + waktuMulai);
+            gain.gain.setValueAtTime(0.14, audioCtx.currentTime + waktuMulai);
             gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + waktuMulai + durasi);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
@@ -613,17 +652,22 @@
             osc.stop(audioCtx.currentTime + waktuMulai + durasi);
         }
 
-        function efekPutar() { bunyiNada(300 + Math.random() * 200, 'square', 0.05); }
-        function efekMenangBesar() {
-            [523, 659, 784, 1046, 784, 1046].forEach((f, i) => bunyiNada(f, 'triangle', 0.18, i * 0.12));
+        function efekJatuh() { bunyiNada(250 + Math.random() * 250, 'triangle', 0.06); }
+        function efekPecah(combo) {
+            const base = 440 + (combo * 110);
+            bunyiNada(base, 'sine', 0.15, 0);
+            bunyiNada(base * 1.25, 'triangle', 0.2, 0.08);
         }
-        function efekMenangKecil() {
-            bunyiNada(587, 'sine', 0.15, 0);
-            bunyiNada(880, 'sine', 0.25, 0.15);
+        function efekPetir() {
+            bunyiNada(900, 'sawtooth', 0.1, 0);
+            bunyiNada(1200, 'square', 0.25, 0.08);
+        }
+        function efekMenangBesar() {
+            [523, 659, 784, 1046, 1318].forEach((f, i) => bunyiNada(f, 'triangle', 0.2, i * 0.1));
         }
         function efekKalah() {
-            bunyiNada(300, 'sawtooth', 0.2, 0);
-            bunyiNada(220, 'sawtooth', 0.35, 0.2);
+            bunyiNada(280, 'sawtooth', 0.2, 0);
+            bunyiNada(190, 'sawtooth', 0.35, 0.18);
         }
 
         function ngomongSunda(teks) {
@@ -644,8 +688,8 @@
         }
 
         function hujanEmoji() {
-            const ikon = ['💸', '🎉', '💰', '💎', '🔥'];
-            for (let i = 0; i < 25; i++) {
+            const ikon = ['⚡', '💸', '🎉', '💰', '💎', '🔥'];
+            for (let i = 0; i < 28; i++) {
                 const el = document.createElement('div');
                 el.className = 'emoji-jatuh';
                 el.innerText = ikon[Math.floor(Math.random() * ikon.length)];
@@ -669,7 +713,7 @@
             if (modeBet === 'ALL') {
                 btn.innerText = `🔥 GAS ALL-IN (${formatAngka(poin)} Poin)`;
             } else {
-                btn.innerText = `PUTAR (${formatAngka(modeBet)} Poin)`;
+                btn.innerText = `🔄 PUTAR GRID 6x5 (${formatAngka(modeBet)} Poin)`;
             }
         }
 
@@ -680,7 +724,7 @@
                 grid.innerHTML += `
                     <div class="game-card" onclick="bukaGame('${game.nama}')">
                         <div class="game-thumb" style="background: ${game.warna};">
-                            <span class="game-badge">FREE PLAY</span>
+                            <span class="game-badge">6x5 TUMBLE</span>
                             <span>${game.ikon}</span>
                             <span class="game-studio-tag">${game.studio}</span>
                         </div>
@@ -707,15 +751,41 @@
             tampilkanGame(daftarGame.filter(g => g.nama.toLowerCase().includes(kataKunci) || g.studio.toLowerCase().includes(kataKunci)));
         }
 
+        // Buat Item Acak untuk Grid 6x5 (Termasuk Peluang Bola Pengali)
+        function buatItemAcak() {
+            // 7% peluang muncul bola pengali petir/bom
+            if (Math.random() < 0.07) {
+                const daftarKali = [2, 3, 5, 8, 10, 15, 25, 50, 100];
+                const nilaiKali = daftarKali[Math.floor(Math.random() * daftarKali.length)];
+                return { jenis: 'pengali', nilai: nilaiKali, tampil: `⚡${nilaiKali}x` };
+            }
+            const sym = simbolAktif[Math.floor(Math.random() * simbolAktif.length)];
+            return { jenis: 'simbol', nilai: sym, tampil: sym };
+        }
+
+        function renderPapanGrid(indeksPecah = []) {
+            const papan = document.getElementById('papanGrid');
+            papan.innerHTML = '';
+            gridData.forEach((item, idx) => {
+                let kelas = 'sel-grid';
+                if (item.jenis === 'pengali') kelas += ' pengali';
+                if (indeksPecah.includes(idx)) kelas += ' pecah';
+                papan.innerHTML += `<div class="${kelas}">${item.tampil}</div>`;
+            });
+        }
+
         function bukaGame(nama) {
             const gameDipilih = daftarGame.find(g => g.nama === nama);
             simbolAktif = gameDipilih.simbol;
             document.getElementById('judulGameModal').innerText = gameDipilih.nama;
-            document.getElementById('studioGameModal').innerText = gameDipilih.studio.toUpperCase();
-            document.getElementById('s1').innerText = simbolAktif[0];
-            document.getElementById('s2').innerText = simbolAktif[1];
-            document.getElementById('s3').innerText = simbolAktif[2];
-            document.getElementById('infoMenang').innerText = "Pilih taruhan & klik Putar!";
+            document.getElementById('studioGameModal').innerText = `${gameDipilih.studio.toUpperCase()} • GRID 6x5 RUNTUH`;
+            document.getElementById('totalPengali').innerText = '1x';
+            document.getElementById('menangPutaran').innerText = '0';
+            document.getElementById('infoMenang').innerText = "Minimal 8 simbol kembar langsung pecah!";
+
+            // Isi papan awal secara acak
+            gridData = Array.from({ length: 30 }, () => buatItemAcak());
+            renderPapanGrid();
             updateTombolPutar();
             document.getElementById('modalGame').style.display = 'flex';
         }
@@ -727,7 +797,8 @@
             }
         }
 
-        function putarSlot() {
+        // Logika Utama Putaran 6x5 + Runtuh Beruntun (Tumble)
+        async function mulaiPutaran() {
             if (sedangBerputar) return;
             const taruhanAktual = (modeBet === 'ALL') ? poin : modeBet;
 
@@ -743,66 +814,114 @@
             sedangBerputar = true;
             document.getElementById('btnPutar').disabled = true;
             document.getElementById('boxMesin').classList.remove('jackpot-shake');
-            document.getElementById('infoMenang').innerText = isAllIn ? "😱 WADUH ALL-IN! DEG-DEGAN EUY..." : "Muter heula bro...";
+            document.getElementById('totalPengali').innerText = '1x';
+            document.getElementById('menangPutaran').innerText = '0';
+            document.getElementById('infoMenang').innerText = isAllIn ? "😱 WADUH ALL-IN! DEG-DEGAN EUY..." : "Ngacak 30 simbol...";
 
-            const kotak = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3')];
-            kotak.forEach(k => k.classList.add('goyang'));
+            // Animasi acak papan 5 kali cepat
+            for (let i = 0; i < 5; i++) {
+                gridData = Array.from({ length: 30 }, () => buatItemAcak());
+                renderPapanGrid();
+                efekJatuh();
+                await jeda(90);
+            }
 
-            let putaran = 0;
-            const timer = setInterval(() => {
-                kotak[0].innerText = acak();
-                kotak[1].innerText = acak();
-                kotak[2].innerText = acak();
-                efekPutar();
-                putaran++;
+            let totalMenangKotor = 0;
+            let combo = 0;
 
-                if (putaran >= 15) {
-                    clearInterval(timer);
-                    kotak.forEach(k => k.classList.remove('goyang'));
-                    cekHasil(taruhanAktual, isAllIn);
+            // Loop Runtuh (Tumble) selama masih ada minimal 8 simbol kembar
+            while (true) {
+                const hitungan = {};
+                gridData.forEach((item) => {
+                    if (item.jenis === 'simbol') {
+                        hitungan[item.nilai] = (hitungan[item.nilai] || 0) + 1;
+                    }
+                });
+
+                // Cari simbol yang muncul >= 8 kali
+                const simbolPecah = Object.keys(hitungan).filter(s => hitungan[s] >= 8);
+                if (simbolPecah.length === 0) break;
+
+                combo++;
+                let indeksPecah = [];
+                let poinRondeIni = 0;
+
+                simbolPecah.forEach(sym => {
+                    const jumlah = hitungan[sym];
+                    // Semakin banyak yang kembar (8, 10, 12+), hadiah makin besar
+                    const pengaliSimbol = (jumlah >= 12) ? 2.5 : (jumlah >= 10) ? 1.2 : 0.6;
+                    poinRondeIni += Math.floor(taruhanAktual * pengaliSimbol);
+
+                    gridData.forEach((item, idx) => {
+                        if (item.jenis === 'simbol' && item.nilai === sym) {
+                            indeksPecah.push(idx);
+                        }
+                    });
+                });
+
+                totalMenangKotor += poinRondeIni;
+                document.getElementById('menangPutaran').innerText = formatAngka(totalMenangKotor);
+                document.getElementById('infoMenang').innerText = `💥 PECAH COMBO ${combo}x! (+${formatAngka(poinRondeIni)})`;
+
+                // Sorot simbol yang meledak
+                renderPapanGrid(indeksPecah);
+                efekPecah(combo);
+                await jeda(550);
+
+                // Ganti simbol yang meledak dengan simbol baru dari atas
+                indeksPecah.forEach(idx => {
+                    gridData[idx] = buatItemAcak();
+                });
+                renderPapanGrid();
+                efekJatuh();
+                await jeda(350);
+            }
+
+            // Cek Bola Pengali Petir di Papan jika ada kemenangan
+            if (totalMenangKotor > 0) {
+                let jumlahPengali = 0;
+                let indeksPengali = [];
+                gridData.forEach((item, idx) => {
+                    if (item.jenis === 'pengali') {
+                        jumlahPengali += item.nilai;
+                        indeksPengali.push(idx);
+                    }
+                });
+
+                let totalAkhir = totalMenangKotor;
+                if (jumlahPengali > 0) {
+                    renderPapanGrid(indeksPengali);
+                    efekPetir();
+                    document.getElementById('totalPengali').innerText = `${jumlahPengali}x`;
+                    totalAkhir = totalMenangKotor * jumlahPengali;
+                    document.getElementById('menangPutaran').innerText = formatAngka(totalAkhir);
+                    await jeda(500);
                 }
-            }, 80);
-        }
 
-        function acak() {
-            return simbolAktif[Math.floor(Math.random() * simbolAktif.length)];
-        }
+                poin += totalAkhir;
+                updatePoin();
 
-        function cekHasil(taruhan, isAllIn) {
-            const r1 = acak(), r2 = acak(), r3 = acak();
-            document.getElementById('s1').innerText = r1;
-            document.getElementById('s2').innerText = r2;
-            document.getElementById('s3').innerText = r3;
-
-            if (r1 === r2 && r2 === r3) {
-                const hadiah = taruhan * 20;
-                poin += hadiah;
-                efekMenangBesar();
-                hujanEmoji();
-                document.getElementById('boxMesin').classList.add('jackpot-shake');
-                const ucapan = pilihAcak(kataMenangBesar);
-                document.getElementById('infoMenang').innerText = `🎉 JACKPOT! +${formatAngka(hadiah)} Poin!`;
-                ngomongSunda(ucapan);
-            } else if (r1 === r2 || r2 === r3 || r1 === r3) {
-                const hadiah = taruhan * 2;
-                poin += hadiah;
-                efekMenangKecil();
-                const ucapan = pilihAcak(kataMenangKecil);
-                document.getElementById('infoMenang').innerText = `👍 Menang 2 Sama! +${formatAngka(hadiah)} Poin`;
-                ngomongSunda(ucapan);
+                if (totalAkhir >= taruhanAktual * 5 || jumlahPengali >= 5) {
+                    efekMenangBesar();
+                    hujanEmoji();
+                    document.getElementById('boxMesin').classList.add('jackpot-shake');
+                    document.getElementById('infoMenang').innerText = `⚡ SENSATIONAL! TOTAL MENANG +${formatAngka(totalAkhir)} Poin!`;
+                    ngomongSunda(pilihAcak(kataMenangBesar));
+                } else {
+                    document.getElementById('infoMenang').innerText = `👍 PECAH! Menang +${formatAngka(totalAkhir)} Poin!`;
+                    ngomongSunda(pilihAcak(kataMenangKecil));
+                }
             } else {
                 efekKalah();
                 if (isAllIn) {
                     document.getElementById('infoMenang').innerText = "💀 RUNGKAD TOTAL! ALL-IN BEAK KABEH!";
                     ngomongSunda("Hakan ku sia! All in beak kabeh, rungkad total bosku!");
                 } else {
-                    const ucapan = pilihAcak(kataKalah);
-                    document.getElementById('infoMenang').innerText = "😂 HAKAN KU SIA! Rungkad deui wae!";
-                    ngomongSunda(ucapan);
+                    document.getElementById('infoMenang').innerText = "😂 HAKAN KU SIA! Euweuh nu pecah!";
+                    ngomongSunda(pilihAcak(kataKalah));
                 }
             }
 
-            updatePoin();
             sedangBerputar = false;
             document.getElementById('btnPutar').disabled = false;
         }
@@ -816,7 +935,7 @@
         function isiUlang() {
             poin += 50000;
             updatePoin();
-            efekMenangKecil();
+            efekPecah(2);
             ngomongSunda("Saldo geus diisi ulang lima puluh rebu poin, gaskeun sultan!");
         }
 
