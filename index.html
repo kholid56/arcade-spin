@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCADE LOBBY - Portal Game Hiburan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: #ffffff;
+        }
+        /* Header Atas */
+        .topbar {
+            background-color: #1a1a1d;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2c2c30;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #ff3b30, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .wallet-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .saldo {
+            background: #252529;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            border: 1px solid #3a3a40;
+        }
+        .saldo span {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .btn-topup {
+            background-color: #e11d48;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-topup:hover {
+            background-color: #be123c;
+        }
+
+        /* Navigasi Menu Utama */
+        .navbar {
+            background-color: #202024;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 12px 0;
+            border-bottom: 1px solid #2e2e34;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-x: auto;
+        }
+        .nav-item {
+            color: #a1a1aa;
+            cursor: pointer;
+            padding: 4px 8px;
+            white-space: nowrap;
+        }
+        .nav-item.active {
+            color: #ef4444;
+            border-bottom: 2px solid #ef4444;
+        }
+
+        /* Layout Utama (Sidebar + Konten) */
+        .container {
+            display: flex;
+            max-width: 1280px;
+            margin: 20px auto;
+            padding: 0 16px;
+            gap: 20px;
+        }
+
+        /* Sidebar Kiri (Provider) */
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .provider-btn {
+            background-color: #1e1e22;
+            border: 1px solid #2e2e34;
+            color: #e4e4e7;
+            padding: 14px 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .provider-btn:hover, .provider-btn.active {
+            border-color: #ef4444;
+            background-color: #27272c;
+        }
+        .badge-promo {
+            background-color: #0ea5e9;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Area Kanan (Filter & Grid Game) */
+        .main-content {
+            flex-grow: 1;
+        }
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background-color: #1e1e22;
+            border: 1px solid #2e2e34;
+            color: #d4d4d8;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .tag.active {
+            background-color: #2e2e34;
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+        .search-box {
+            background-color: #1e1e22;
+            border: 1px solid #2e2e34;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            width: 220px;
+        }
+
+        /* Grid Kartu Game */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
+        }
+        .game-card {
+            background-color: #1e1e22;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 1px solid #2a2a30;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #f59e0b;
+        }
+        .game-thumb {
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            position: relative;
+        }
+        .game-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.7);
+            color: #fbbf24;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .game-title {
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            background-color: #18181b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Pop-up Modal Mesin Slot */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .mesin-slot {
+            background: #1e1e2e;
+            border: 3px solid #f59e0b;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 360px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            color: #aaa;
+            font-size: 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .gulungan {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .kotak-slot {
+            background: #2a2a3c;
+            border: 2px solid #444;
+            border-radius: 10px;
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+        .btn-putar {
+            background: linear-gradient(180deg, #f59e0b, #d97706);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-putar:disabled {
+            background: #555;
+            color: #888;
+        }
+        .info-menang {
+            margin-top: 14px;
+            font-size: 14px;
+            color: #fbbf24;
+            min-height: 20px;
+            font-weight: bold;
+        }
+
+        /* Responsif untuk Layar HP */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            .provider-btn {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="topbar">
+        <div class="logo">ARCADE SPIN</div>
+        <div class="wallet-box">
+            <div class="saldo">Poin Virtual: <span id="poinHeader">100</span></div>
+            <button class="btn-topup" onclick="isiUlang()">+ Isi Ulang Gratis</button>
+        </div>
+    </div>
+
+    <!-- Navigasi Utama -->
+    <div class="navbar">
+        <div class="nav-item">🏠 BERANDA</div>
+        <div class="nav-item active">🎰 ARCADE SPIN</div>
+        <div class="nav-item">🎲 DADU ACAK</div>
+        <div class="nav-item">💎 KOLEKSI PERMATA</div>
+        <div class="nav-item">🏆 PAPAN SKOR</div>
+    </div>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        <!-- Sidebar Kiri -->
+        <div class="sidebar">
+            <div class="provider-btn active" onclick="filterStudio('Semua', this)">
+                <span>🎮 Semua Studio</span>
+                <span class="badge-promo">HOT</span>
+            </div>
+            <div class="provider-btn" onclick="filterStudio('Buah', this)">
+                <span>🍒 Fruit Play</span>
+                <span class="badge-promo">BARU</span>
+            </div>
+            <div class="provider-btn" onclick="filterStudio('Permata', this)">
+                <span>💎 Gem Soft</span>
+            </div>
+            <div class="provider-btn" onclick="filterStudio('Klasik', this)">
+                <span>🔔 Retro Spin</span>
+            </div>
+            <div class="provider-btn" onclick="filterStudio('Fantasi', this)">
+                <span>⚡ Zeus Arcade</span>
+            </div>
+        </div>
+
+        <!-- Area Katalog Game -->
+        <div class="main-content">
+            <div class="filter-bar">
+                <div class="filter-tags">
+                    <div class="tag active" onclick="filterStudio('Semua', null)">🔥 Mega Hot</div>
+                    <div class="tag" onclick="filterStudio('Buah', null)">⭐ Tema Buah</div>
+                    <div class="tag" onclick="filterStudio('Permata', null)">💎 Permata</div>
+                    <div class="tag" onclick="filterStudio('Klasik', null)">🕹️ Klasik</div>
+                </div>
+                <input type="text" class="search-box" id="cariGame" placeholder="Cari nama game..." onkeyup="cariNamaGame()">
+            </div>
+
+            <!-- Grid Kartu Game -->
+            <div class="game-grid" id="gridGame"></div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Mesin Slot Saat Game Diklik -->
+    <div class="modal-overlay" id="modalGame">
+        <div class="mesin-slot">
+            <span class="close-modal" onclick="tutupGame()">×</span>
+            <h2 id="judulGameModal" style="color: #f59e0b; font-size: 20px;">Nama Game</h2>
+            <p style="font-size: 13px; color: #aaa; margin-top: 4px;">Poin Virtual: <strong id="poinModal" style="color: #10b981;">100</strong></p>
+            
+            <div class="gulungan">
+                <div class="kotak-slot" id="s1">🍒</div>
+                <div class="kotak-slot" id="s2">🍋</div>
+                <div class="kotak-slot" id="s3">🍇</div>
+            </div>
+
+            <button class="btn-putar" id="btnPutar" onclick="putarSlot()">PUTAR (10 Poin)</button>
+            <div class="info-menang" id="infoMenang">Klik Putar untuk mulai!</div>
+        </div>
+    </div>
+
+    <script>
+        // Data Katalog Game
+        const daftarGame = [
+            { nama: "Sweet Fruit Bonanza", kategori: "Buah", ikon: "🍭", warna: "linear-gradient(135deg, #ec4899, #8b5cf6)", simbol: ['🍭', '🍒', '🍉', '🍇', '🍓'] },
+            { nama: "Gates of Olympus Arcade", kategori: "Fantasi", ikon: "⚡", warna: "linear-gradient(135deg, #3b82f6, #1d4ed8)", simbol: ['⚡', '👑', '⏳', '💍', '🏆'] },
+            { nama: "Diamond Rush 1000", kategori: "Permata", ikon: "💎", warna: "linear-gradient(135deg, #06b6d4, #0f766e)", simbol: ['💎', '💠', '🔷', '🔮', '✨'] },
+            { nama: "Classic 777 Bell", kategori: "Klasik", ikon: "🔔", warna: "linear-gradient(135deg, #f59e0b, #b45309)", simbol: ['🔔', '🍒', '🍋', '⭐', '🍀'] },
+            { nama: "Sugar Megarush", kategori: "Buah", ikon: "🍬", warna: "linear-gradient(135deg, #f43f5e, #fb923c)", simbol: ['🍬', '🍩', '🧁', '🍓', '🍍'] },
+            { nama: "Jewels of Pharaoh", kategori: "Permata", ikon: "👑", warna: "linear-gradient(135deg, #eab308, #713f12)", simbol: ['👑', '💎', '🏺', '🪲', '☀️'] },
+            { nama: "Wild West Sheriff", kategori: "Fantasi", ikon: "🤠", warna: "linear-gradient(135deg, #d97706, #7c2d12)", simbol: ['🤠', '🐎', '🌵', '💰', '⭐'] },
+            { nama: "Retro Lemon Spin", kategori: "Klasik", ikon: "🍋", warna: "linear-gradient(135deg, #84cc16, #15803d)", simbol: ['🍋', '🍉', '🍊', '🍎', '🔔'] }
+        ];
+
+        let poin = 100;
+        let simbolAktif = ['🍒', '🍋', '🍇'];
+        let sedangBerputar = false;
+
+        // Render Katalog Game ke Layar
+        function tampilkanGame(data) {
+            const grid = document.getElementById('gridGame');
+            grid.innerHTML = '';
+            data.forEach((game, index) => {
+                grid.innerHTML += `
+                    <div class="game-card" onclick="bukaGame('${game.nama}', ${index})">
+                        <div class="game-thumb" style="background: ${game.warna};">
+                            <span class="game-badge">FREE PLAY</span>
+                            <span>${game.ikon}</span>
+                        </div>
+                        <div class="game-title">${game.nama}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // Filter Kategori Studio
+        function filterStudio(kategori, elemen) {
+            if (elemen) {
+                document.querySelectorAll('.provider-btn').forEach(btn => btn.classList.remove('active'));
+                elemen.classList.add('active');
+            }
+            if (kategori === 'Semua') {
+                tampilkanGame(daftarGame);
+            } else {
+                const hasil = daftarGame.filter(g => g.kategori === kategori);
+                tampilkanGame(hasil);
+            }
+        }
+
+        // Pencarian Game
+        function cariNamaGame() {
+            const kataKunci = document.getElementById('cariGame').value.toLowerCase();
+            const hasil = daftarGame.filter(g => g.nama.toLowerCase().includes(kataKunci));
+            tampilkanGame(hasil);
+        }
+
+        // Buka Modal Mesin Slot
+        function bukaGame(nama, index) {
+            const gameDipilih = daftarGame.find(g => g.nama === nama);
+            simbolAktif = gameDipilih.simbol;
+            document.getElementById('judulGameModal').innerText = gameDipilih.nama;
+            document.getElementById('s1').innerText = simbolAktif[0];
+            document.getElementById('s2').innerText = simbolAktif[1];
+            document.getElementById('s3').innerText = simbolAktif[2];
+            document.getElementById('infoMenang').innerText = "Klik Putar untuk mulai!";
+            document.getElementById('modalGame').style.display = 'flex';
+        }
+
+        function tutupGame() {
+            if (!sedangBerputar) {
+                document.getElementById('modalGame').style.display = 'none';
+            }
+        }
+
+        // Logika Putar Mesin Slot
+        function putarSlot() {
+            if (sedangBerputar) return;
+            if (poin < 10) {
+                document.getElementById('infoMenang').innerText = "Poin habis! Klik '+ Isi Ulang Gratis' di atas.";
+                return;
+            }
+
+            poin -= 10;
+            updatePoin();
+            sedangBerputar = true;
+            document.getElementById('btnPutar').disabled = true;
+            document.getElementById('infoMenang').innerText = "Memutar...";
+
+            let putaran = 0;
+            const timer = setInterval(() => {
+                document.getElementById('s1').innerText = acak();
+                document.getElementById('s2').innerText = acak();
+                document.getElementById('s3').innerText = acak();
+                putaran++;
+
+                if (putaran >= 15) {
+                    clearInterval(timer);
+                    cekHasil();
+                }
+            }, 70);
+        }
+
+        function acak() {
+            return simbolAktif[Math.floor(Math.random() * simbolAktif.length)];
+        }
+
+        function cekHasil() {
+            const r1 = acak(), r2 = acak(), r3 = acak();
+            document.getElementById('s1').innerText = r1;
+            document.getElementById('s2').innerText = r2;
+            document.getElementById('s3').innerText = r3;
+
+            if (r1 === r2 && r2 === r3) {
+                poin += 150;
+                document.getElementById('infoMenang').innerText = "🎉 JACKPOT! 3 Sama (+150 Poin)";
+            } else if (r1 === r2 || r2 === r3 || r1 === r3) {
+                poin += 20;
+                document.getElementById('infoMenang').innerText = "👍 Lumayan! 2 Sama (+20 Poin)";
+            } else {
+                document.getElementById('infoMenang').innerText = "Belum beruntung, coba lagi!";
+            }
+
+            updatePoin();
+            sedangBerputar = false;
+            document.getElementById('btnPutar').disabled = false;
+        }
+
+        function updatePoin() {
+            document.getElementById('poinHeader').innerText = poin;
+            document.getElementById('poinModal').innerText = poin;
+        }
+
+        function isiUlang() {
+            poin += 100;
+            updatePoin();
+            alert("Berhasil menambah +100 Poin Virtual Gratis!");
+        }
+
+        // Tampilkan semua game saat halaman pertama kali dibuka
+        tampilkanGame(daftarGame);
+    </script>
+</body>
+</html>
