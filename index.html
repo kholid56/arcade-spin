@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPPBE AI OFFICE - Simulasi Karyawan AI Juragan Gas</title>
+    <title>ANTIGRAVITY STIMEN GELO - Kantor AI Sableng</title>
     <style>
         * {
             box-sizing: border-box;
@@ -13,397 +13,267 @@
             user-select: none;
         }
         body {
-            background-color: #0b0f19;
-            color: #e2e8f0;
-            min-height: 100vh;
-            padding: 16px;
+            background-color: #090d16;
+            color: #f8fafc;
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-height: 100vh;
+            padding: 14px;
         }
-        /* Header Bos */
-        .topbar {
+        /* Header Atas */
+        .header {
             width: 100%;
-            max-width: 1150px;
+            max-width: 1100px;
             background: #111827;
-            border: 1px solid #1f2937;
-            border-bottom: 2px solid #38bdf8;
+            border: 2px solid #f59e0b;
             border-radius: 14px;
-            padding: 14px 20px;
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
-            gap: 12px;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
             gap: 10px;
         }
-        .brand h1 {
-            font-size: 19px;
-            color: #38bdf8;
+        .header h1 {
+            font-size: 20px;
+            color: #fbbf24;
             letter-spacing: 0.5px;
         }
-        .badge-live {
-            background: #059669;
-            color: #fff;
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 20px;
+        .header small {
+            color: #38bdf8;
             font-weight: bold;
-            animation: kedipLive 1.5s infinite;
+            font-size: 12px;
         }
-        @keyframes kedipLive {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-        .bos-panel {
+        .panel-status {
             display: flex;
             gap: 10px;
             align-items: center;
             flex-wrap: wrap;
         }
-        .stat-pill {
+        .kotak-stat {
             background: #1f2937;
-            padding: 7px 14px;
+            border: 1px solid #374151;
+            padding: 6px 12px;
             border-radius: 8px;
             font-size: 13px;
-            border: 1px solid #374151;
+            font-weight: bold;
         }
-        .stat-pill strong { color: #fbbf24; }
-        .btn-bos {
-            background: #2563eb;
+        .kotak-stat span { color: #10b981; }
+        .btn-suara {
+            background: #0284c7;
             border: none;
             color: white;
             padding: 8px 14px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 12.5px;
             cursor: pointer;
-            transition: 0.2s;
+            font-size: 12.5px;
         }
-        .btn-bos:hover { background: #1d4ed8; }
-        .btn-kopi { background: #d97706; }
-        .btn-kopi:hover { background: #b45309; }
 
-        /* Grid Utama: Kiri Kantor AI, Kanan Terminal Log AI */
-        .main-layout {
+        /* Layout Utama: Panggung Stickman + Log Obrolan Gelo */
+        .arena-utama {
             width: 100%;
-            max-width: 1150px;
+            max-width: 1100px;
             display: grid;
-            grid-template-columns: 1.7fr 1fr;
-            gap: 16px;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 14px;
+            margin-bottom: 12px;
         }
-
-        /* Area Kantor Virtual & Jalur Truk */
-        .kantor-ai {
+        .panggung-canvas {
             background: #111827;
-            border: 1px solid #1f2937;
+            border: 2px solid #334155;
             border-radius: 16px;
-            padding: 16px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-        }
-
-        /* Jalur Pantauan Truk Live */
-        .jalur-pantauan {
+            align-items: center;
             position: relative;
-            height: 125px;
+        }
+        canvas {
             background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-            border: 2px solid #334155;
-            border-radius: 12px;
-            overflow: hidden;
-            padding: 10px;
-        }
-        .label-cctv {
-            position: absolute;
-            top: 8px;
-            left: 12px;
-            font-size: 11px;
-            color: #94a3b8;
-            font-weight: bold;
-        }
-        .zona-pos {
-            position: absolute;
-            bottom: 0;
-            height: 75px;
-            border-top: 2px dashed #475569;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding-bottom: 6px;
-            font-size: 10px;
-            color: #64748b;
-            font-weight: bold;
-        }
-        .truk-cctv {
-            position: absolute;
-            bottom: 24px;
-            left: -140px;
-            font-size: 38px;
-            transition: left 1.8s ease-in-out;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .truk-cctv span {
-            font-size: 11px;
-            background: #fbbf24;
-            color: #000;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 900;
-        }
-
-        /* Meja Kerja 4 Karyawan AI */
-        .grid-karyawan {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-        .kartu-agent {
-            background: #1f2937;
-            border: 2px solid #374151;
-            border-radius: 12px;
-            padding: 14px;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-        .kartu-agent.aktif-kerja {
-            border-color: #38bdf8;
-            background: #1e293b;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-        }
-        .agent-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .agent-avatar {
-            font-size: 34px;
-            background: #0f172a;
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-radius: 10px;
+            width: 100%;
+            height: auto;
             border: 1px solid #475569;
         }
-        .agent-info h3 {
-            font-size: 14px;
-            color: #f8fafc;
-        }
-        .agent-role {
-            font-size: 11px;
-            color: #38bdf8;
-            font-weight: bold;
-        }
-        .status-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            font-size: 10px;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-weight: bold;
-            background: #374151;
-            color: #9ca3af;
-        }
-        .kartu-agent.aktif-kerja .status-badge {
-            background: #0284c7;
-            color: #ffffff;
-        }
-        .balon-pikiran {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 10px;
-            font-size: 12.5px;
-            color: #fef08a;
-            min-height: 54px;
-            display: flex;
-            align-items: center;
-            line-height: 1.35;
-        }
 
-        /* Panel Kanan: Terminal Log Aktivitas AI */
-        .terminal-ai {
-            background: #090d16;
-            border: 1px solid #1f2937;
+        /* Kotak Chat / Terminal Drama Stimen */
+        .terminal-gelo {
+            background: #111827;
+            border: 2px solid #334155;
             border-radius: 16px;
             padding: 14px;
             display: flex;
             flex-direction: column;
-            height: 460px;
+            height: 410px;
         }
-        .terminal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 10px;
+        .terminal-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: #f43f5e;
+            padding-bottom: 8px;
             border-bottom: 1px solid #1f2937;
             margin-bottom: 10px;
-            font-size: 13px;
-            font-weight: bold;
-            color: #10b981;
+            display: flex;
+            justify-content: space-between;
         }
-        .log-list {
+        .daftar-chat {
             flex-grow: 1;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 12px;
+            font-size: 12.5px;
         }
-        .log-item {
-            background: #111827;
-            border-left: 3px solid #38bdf8;
+        .chat-bubble {
+            background: #1f2937;
             padding: 8px 10px;
-            border-radius: 4px;
+            border-radius: 8px;
+            border-left: 4px solid #38bdf8;
             line-height: 1.35;
         }
-        .log-item.uang { border-left-color: #fbbf24; }
-        .log-item.kopi { border-left-color: #10b981; }
-        .log-waktu {
-            color: #64748b;
-            font-size: 10px;
+        .chat-bubble.ujang { border-left-color: #38bdf8; }
+        .chat-bubble.asep { border-left-color: #a855f7; }
+        .chat-bubble.dadang { border-left-color: #10b981; }
+        .chat-bubble.euis { border-left-color: #f43f5e; }
+        .chat-bubble.bos { border-left-color: #fbbf24; background: #291d00; }
+        .nama-pengirim {
+            font-weight: 900;
+            font-size: 11px;
             display: block;
             margin-bottom: 2px;
+            color: #fbbf24;
         }
 
+        /* Panel Tombol Perintah Bos (1x Klik Mouse) */
+        .panel-perintah {
+            width: 100%;
+            max-width: 1100px;
+            background: #111827;
+            border: 2px solid #38bdf8;
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .judul-perintah {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .grid-tombol-bos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 10px;
+        }
+        .btn-aksi {
+            border: none;
+            color: white;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 13px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.5);
+        }
+        .btn-aksi:active { transform: translateY(3px); }
+        .c-proyek { background: linear-gradient(180deg, #2563eb, #1d4ed8); }
+        .c-setrum { background: linear-gradient(180deg, #eab308, #ca8a04); color: #000; }
+        .c-gorengan { background: linear-gradient(180deg, #10b981, #059669); }
+        .c-sidak { background: linear-gradient(180deg, #ef4444, #b91c1c); }
+        .c-joget { background: linear-gradient(180deg, #a855f7, #7e22ce); }
+        .c-potong { background: linear-gradient(180deg, #475569, #334155); }
+
         @media (max-width: 850px) {
-            .main-layout { grid-template-columns: 1fr; }
-            .grid-karyawan { grid-template-columns: 1fr; }
+            .arena-utama { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Juragan Bos -->
-    <div class="topbar">
-        <div class="brand">
-            <h1>🤖 SPPBE AI WORKSPACE (ANTIGRAVITY MODE)</h1>
-            <span class="badge-live">● 4 KARYAWAN AI AKTIF</span>
+    <div class="header">
+        <div>
+            <h1>🤪 ANTIGRAVITY STIMEN GELO OFFICE</h1>
+            <small>Simulasi 4 Karyawan AI Sableng (Kontrol 1x Klik Mouse)</small>
         </div>
-        <div class="bos-panel">
-            <div class="stat-pill">Truk Beres: <strong id="totalTruk">0</strong></div>
-            <div class="stat-pill">Kas Kopi Pos 1: <strong id="kasKopi">Rp 0</strong></div>
-            <button class="btn-bos" onclick="sidakBos()">📢 Perintah Sidak Bos</button>
-            <button class="btn-bos btn-kopi" onclick="traktirKopi()">☕ Traktir Kopi AI</button>
-            <button class="btn-bos" id="btnSuara" style="background: #059669;" onclick="toggleSuara()">🔊 Suara: ON</button>
+        <div class="panel-status">
+            <div class="kotak-stat">Level Kegeloan: <span id="levelGelo">100%</span></div>
+            <div class="kotak-stat">Kas Kantor: <span id="kasKantor">Rp 50.000</span></div>
+            <button class="btn-suara" id="btnSuara" onclick="toggleSuara()">🔊 Suara Sunda: ON</button>
         </div>
     </div>
 
-    <!-- Konten Utama -->
-    <div class="main-layout">
-        <!-- Kiri: Pantauan Truk & 4 Meja Karyawan AI -->
-        <div class="kantor-ai">
-            <!-- CCTV Pantauan Truk -->
-            <div class="jalur-pantauan">
-                <div class="label-cctv">📹 CCTV LIVE GERBANG SPPBE PT. MELON JAYA</div>
-                <div class="zona-pos" style="left: 5%; width: 25%;">1. GERBANG MASUK</div>
-                <div class="zona-pos" style="left: 35%; width: 30%; border-color: #fbbf24; color: #fbbf24;">2. POS 1 & CEK TABUNG</div>
-                <div class="zona-pos" style="left: 70%; width: 25%;">3. RUANG TUNGGU & ISI</div>
-
-                <div class="truk-cctv" id="trukLive">
-                    🚚 <span id="platTruk">F 8812 SU</span>
-                </div>
-            </div>
-
-            <!-- 4 Meja Karyawan AI -->
-            <div class="grid-karyawan">
-                <!-- Agent 1: Satpam Gerbang -->
-                <div class="kartu-agent" id="agent1">
-                    <span class="status-badge" id="stat1">STANDBY</span>
-                    <div class="agent-header">
-                        <div class="agent-avatar">👮‍♂️</div>
-                        <div class="agent-info">
-                            <h3>AI-Ujang (Danru Pos 1)</h3>
-                            <div class="agent-role">Agen Penjaga Portal & Uang Kopi</div>
-                        </div>
-                    </div>
-                    <div class="balon-pikiran" id="chat1">
-                        "Nungguan truk agen gas datang bari ngawaskeun layar CCTV..."
-                    </div>
-                </div>
-
-                <!-- Agent 2: Pemeriksa Tabung -->
-                <div class="kartu-agent" id="agent2">
-                    <span class="status-badge" id="stat2">STANDBY</span>
-                    <div class="agent-header">
-                        <div class="agent-avatar">🕵️‍♀️</div>
-                        <div class="agent-info">
-                            <h3>AI-Nining (Scanner Tabung)</h3>
-                            <div class="agent-role">Agen Hitung & Cek Segel LPG 3kg</div>
-                        </div>
-                    </div>
-                    <div class="balon-pikiran" id="chat2">
-                        "Sensor kamera siap ngitung jumlah tabung melon dina bak truk."
-                    </div>
-                </div>
-
-                <!-- Agent 3: Admin Surat Jalan & Sopir -->
-                <div class="kartu-agent" id="agent3">
-                    <span class="status-badge" id="stat3">STANDBY</span>
-                    <div class="agent-header">
-                        <div class="agent-avatar">👷‍♂️</div>
-                        <div class="agent-info">
-                            <h3>AI-Asep (Koordinator Sopir)</h3>
-                            <div class="agent-role">Agen Arahkeun Sopir ka Ruang Tunggu</div>
-                        </div>
-                    </div>
-                    <div class="balon-pikiran" id="chat3">
-                        "Korsi ruang tunggu geus disiapkeun keur sopir nu ngantre."
-                    </div>
-                </div>
-
-                <!-- Agent 4: Warung Kopi Ruang Tunggu -->
-                <div class="kartu-agent" id="agent4">
-                    <span class="status-badge" id="stat4">STANDBY</span>
-                    <div class="agent-header">
-                        <div class="agent-avatar">🧕</div>
-                        <div class="agent-info">
-                            <h3>AI-Bi Ijah (Kantin Tunggu)</h3>
-                            <div class="agent-role">Agen Seduh Kopi Hideung & Gorengan</div>
-                        </div>
-                    </div>
-                    <div class="balon-pikiran" id="chat4">
-                        "Cai panas geus ngagolak, siap nyieun kopi keur sopir jeung satpam."
-                    </div>
-                </div>
-            </div>
+    <div class="arena-utama">
+        <!-- Panggung Animasi 4 Stickman -->
+        <div class="panggung-canvas">
+            <canvas id="kanvasStimen" width="680" height="380"></canvas>
         </div>
 
-        <!-- Kanan: Log Komunikasi Antar Karyawan AI -->
-        <div class="terminal-ai">
-            <div class="terminal-header">
-                <span>⚡ LOG KERJA KARYAWAN AI (AUTO)</span>
-                <span style="font-size: 11px; color: #64748b;">Real-time</span>
+        <!-- Drama & Debat Karyawan AI -->
+        <div class="terminal-gelo">
+            <div class="terminal-title">
+                <span>💬 DRAMA & DEBAT STIMEN AI</span>
+                <span style="color: #10b981;">● LIVE</span>
             </div>
-            <div class="log-list" id="logContainer"></div>
+            <div class="daftar-chat" id="kotakChat"></div>
+        </div>
+    </div>
+
+    <!-- Tombol Perintah Bos -->
+    <div class="panel-perintah">
+        <div class="judul-perintah">🖱️ KLIK TOMBOL DI HANDAP KEUR MERENTAH ATAWA NGERJAKEUN STIMEN AI:</div>
+        <div class="grid-tombol-bos">
+            <button class="btn-aksi c-proyek" onclick="aksiProyek()">🚀 Proyek Kaya Mendadak</button>
+            <button class="btn-aksi c-setrum" onclick="aksiSetrum()">⚡ Setrum Nu Sarare!</button>
+            <button class="btn-aksi c-gorengan" onclick="aksiGorengan()">🍌 Lempar Bala-Bala</button>
+            <button class="btn-aksi c-sidak" onclick="aksiSidak()">🚨 Sidak Galak Bos!</button>
+            <button class="btn-aksi c-joget" onclick="aksiJoget()">💃 Mode Joget Dangdut</button>
+            <button class="btn-aksi c-potong" onclick="aksiPotongGaji()">💸 Potong Gaji Kabeh!</button>
         </div>
     </div>
 
 <script>
-    let trukCount = 0;
-    let kasPos1 = 0;
+    const canvas = document.getElementById('kanvasStimen');
+    const ctx = canvas.getContext('2d');
+
     let suaraOn = true;
-    let tahap = 0;
+    let kas = 50000;
+    let frame = 0;
+    let modeGlobal = 'NORMAL'; // NORMAL, SETRUM, JOGET, PANIK, MAKAN
+    let timerMode = 0;
 
-    const daftarPlat = ["F 8812 SU", "F 9104 WY", "B 9921 KLA", "D 8411 XY", "F 8005 AB"];
-    const daftarSopir = ["Mang Udin", "Kang Dadang", "Bah Encep", "Mang Oded", "Kang Tatang"];
+    // Data 4 Karakter Stimen Gelo
+    const stimen = [
+        {
+            id: 'ujang', nama: 'Stimen Ujang', peran: 'AI-Ngoding Sok Inggris',
+            x: 100, y: 230, warna: '#38bdf8', status: 'KERJA',
+            balon: 'Which is kodingan error wae!',
+            pitch: 1.1
+        },
+        {
+            id: 'asep', nama: 'Stimen Asep', peran: 'AI-Riset & Gosip',
+            x: 265, y: 230, warna: '#c084fc', status: 'GOSIP',
+            balon: 'Cek TikTok heula meh inspirasi...',
+            pitch: 1.2
+        },
+        {
+            id: 'dadang', nama: 'Stimen Dadang', peran: 'AI-Tukang Ngorok',
+            x: 430, y: 230, warna: '#4ade80', status: 'TIDUR',
+            balon: 'Zzz... ngimpi meunang sketer...',
+            pitch: 0.85
+        },
+        {
+            id: 'euis', nama: 'Stimen Euis', peran: 'AI-Bendahara Galak',
+            x: 590, y: 230, warna: '#fb7185', status: 'NGOMEL',
+            balon: 'Duit kantor ulah dipake udud!',
+            pitch: 1.45
+        }
+    ];
 
-    let platAktif = daftarPlat[0];
-    let sopirAktif = daftarSopir[0];
-
-    function ngomongSunda(teks, pitch = 1.05) {
+    function ngomong(teks, pitch = 1.1) {
         if (!suaraOn || !('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(teks);
@@ -416,118 +286,326 @@
     function toggleSuara() {
         suaraOn = !suaraOn;
         const btn = document.getElementById('btnSuara');
-        btn.innerText = suaraOn ? '🔊 Suara: ON' : '🔇 Suara: OFF';
-        btn.style.background = suaraOn ? '#059669' : '#475569';
+        btn.innerText = suaraOn ? '🔊 Suara Sunda: ON' : '🔇 Suara Sunda: OFF';
+        btn.style.background = suaraOn ? '#0284c7' : '#475569';
     }
 
-    function tambahLog(pengirim, pesan, jenis = '') {
-        const box = document.getElementById('logContainer');
-        const waktu = new Date().toLocaleTimeString('id-ID');
-        const item = document.createElement('div');
-        item.className = `log-item ${jenis}`;
-        item.innerHTML = `<span class="log-waktu">[${waktu}] ${pengirim}</span>${pesan}`;
-        box.prepend(item);
-        if (box.children.length > 20) box.lastChild.remove();
+    function tambahChat(pengirim, teks, kelas) {
+        const box = document.getElementById('kotakChat');
+        const div = document.createElement('div');
+        div.className = `chat-bubble ${kelas}`;
+        div.innerHTML = `<span class="nama-pengirim">${pengirim}</span>${teks}`;
+        box.prepend(div);
+        if (box.children.length > 25) box.lastChild.remove();
     }
 
-    function setAgentAktif(nomor, statusTeks, pesanChat) {
-        for (let i = 1; i <= 4; i++) {
-            document.getElementById('agent' + i).classList.remove('aktif-kerja');
-            document.getElementById('stat' + i).innerText = 'STANDBY';
+    // Menggambar 1 Karakter Stickman Gelo di Canvas
+    function gambarStimen(s, index) {
+        ctx.save();
+        let offsetX = 0;
+        let offsetY = 0;
+
+        // Efek Gerakan Sesuai Mode
+        if (modeGlobal === 'SETRUM') {
+            offsetX = (Math.random() - 0.5) * 14;
+            offsetY = (Math.random() - 0.5) * 14;
+        } else if (modeGlobal === 'JOGET') {
+            offsetY = Math.sin(frame * 0.25 + index) * 12;
+            offsetX = Math.cos(frame * 0.15 + index) * 8;
+        } else if (s.status === 'TIDUR') {
+            offsetY = Math.sin(frame * 0.05) * 2;
+        } else {
+            offsetY = Math.sin(frame * 0.12 + index) * 3;
         }
-        const card = document.getElementById('agent' + nomor);
-        card.classList.add('aktif-kerja');
-        document.getElementById('stat' + nomor).innerText = statusTeks;
-        document.getElementById('chat' + nomor).innerText = `"${pesanChat}"`;
-    }
 
-    // Siklus Kerja Otomatis 4 Karyawan AI (Berjalan terus tiap 4.5 detik)
-    function siklusKaryawanAI() {
-        const trukEl = document.getElementById('trukLive');
+        const cx = s.x + offsetX;
+        const cy = s.y + offsetY;
 
-        if (tahap === 0) {
-            // Truk baru datang di Gerbang Masuk
-            platAktif = daftarPlat[Math.floor(Math.random() * daftarPlat.length)];
-            sopirAktif = daftarSopir[Math.floor(Math.random() * daftarSopir.length)];
-            document.getElementById('platTruk').innerText = platAktif;
+        // Meja Kerja & Laptop di Depan Stickman
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(s.x - 55, s.y + 45, 110, 12);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(s.x - 45, s.y + 57, 10, 45);
+        ctx.fillRect(s.x + 35, s.y + 57, 10, 45);
 
-            trukEl.style.transition = 'none';
-            trukEl.style.left = '-140px';
-            setTimeout(() => {
-                trukEl.style.transition = 'left 1.8s ease-in-out';
-                trukEl.style.left = '12%';
-            }, 50);
+        // Laptop Menyala
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(s.x - 22, s.y + 22, 44, 23);
+        ctx.fillStyle = (modeGlobal === 'SETRUM') ? '#fef08a' : s.warna;
+        ctx.fillRect(s.x - 19, s.y + 25, 38, 17);
 
-            const msg = `Truk ${platAktif} supirna ${sopirAktif} kakara nepi gerbang! Siapkeun palang!`;
-            setAgentAktif(1, 'DETEKSI TRUK', msg);
-            tambahLog('AI-Ujang (Pos 1)', msg);
-            ngomongSunda(`Truk ${sopirAktif} nepi gerbang, siapkeun palang!`);
-            tahap = 1;
+        // Badan Stickman
+        ctx.strokeStyle = (modeGlobal === 'SETRUM') ? '#fef08a' : s.warna;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
 
-        } else if (tahap === 1) {
-            // Truk maju ke Pos 1, AI-Nining hitung tabung
-            trukEl.style.left = '42%';
-            const jmlTabung = 560;
-            const msg = `Keur ngitung tabung melon di truk ${platAktif}... Hasil scan: ${jmlTabung} tabung pas, segel aman!`;
-            setAgentAktif(2, 'CEK TABUNG', msg);
-            tambahLog('AI-Nining (Scanner)', msg);
-            ngomongSunda("Tabung melonna geus diitung, lima ratus genep puluh aman!");
-            tahap = 2;
-
-        } else if (tahap === 2) {
-            // AI-Ujang minta uang kopi ke sopir
-            const tips = 5000;
-            kasPos1 += tips;
-            document.getElementById('kasKopi').innerText = `Rp ${kasPos1.toLocaleString('id-ID')}`;
-
-            const msg = `Beres cek tabung! Cek ka ${sopirAktif}: 'Mang, aya keur kopi hideung mah?' Alhamdulillah cair Rp 5.000!`;
-            setAgentAktif(1, 'MINTA UANG KOPI', msg);
-            tambahLog('AI-Ujang (Pos 1)', msg, 'uang');
-            ngomongSunda(`Cik atuh ${sopirAktif}, aya keur kopi hideung mah? Mantap cair lima rebu!`, 1.15);
-            tahap = 3;
-
-        } else if (tahap === 3) {
-            // AI-Asep & AI-Bi Ijah arahkan sopir ke Ruang Tunggu
-            trukEl.style.left = '75%';
-            const msgAsep = `${sopirAktif} geus turun tina truk, diarahkeun ka Ruang Tunggu bari nungguan antrean eusi gas.`;
-            setAgentAktif(3, 'ARAHKAN SOPIR', msgAsep);
-            document.getElementById('chat4').innerText = `"Mangga ${sopirAktif}, kopi hideung jeung bala-bala haneut geus siap di meja!"`;
-            tambahLog('AI-Asep & Bi Ijah', `${sopirAktif} ngantosan di Ruang Tunggu bari ngopi.`, 'kopi');
-            ngomongSunda(`Sok ${sopirAktif} ngantosan heula di ruang tunggu bari ngopi!`);
-            tahap = 4;
-
-        } else if (tahap === 4) {
-            // Truk selesai & keluar area
-            trukEl.style.left = '115%';
-            trukCount++;
-            document.getElementById('totalTruk').innerText = trukCount;
-
-            const msg = `Pengisian truk ${platAktif} beres! ${sopirAktif} geus pamit balik ka pangkalan.`;
-            setAgentAktif(4, 'SELESAI ANTRE', msg);
-            tambahLog('Sistem SPPBE AI', `Truk #${trukCount} (${platAktif}) selesai diproses otomatis.`);
-            tahap = 0;
+        // Garis Tulang Belakang
+        ctx.beginPath();
+        if (s.status === 'TIDUR' && modeGlobal === 'NORMAL') {
+            // Posisi nunduk tidur di meja
+            ctx.moveTo(cx, cy + 45);
+            ctx.lineTo(cx + 15, cy + 25);
+        } else {
+            ctx.moveTo(cx, cy + 45);
+            ctx.lineTo(cx, cy - 5);
         }
-    }
+        ctx.stroke();
 
-    // Tombol Interaksi Bos (1x Klik Mouse)
-    function sidakBos() {
-        setAgentAktif(1, 'SIDAK BOS!', "SIAP BOS! Kabeh karyawan AI keur digawe jujur, kas kopi aman terkendali!");
-        tambahLog('📢 PERINTAH BOS', 'Juragan Bos ngalakukeun sidak mendadak ka Pos 1!', 'uang');
-        ngomongSunda("Siap Bos! Kabeh karyawan AI keur digawe rajin pisan!", 1.2);
-    }
-
-    function traktirKopi() {
-        tambahLog('☕ TRAKTIR BOS', 'Juragan Bos ngirim bonus kopi + gorengan keur 4 karyawan AI!', 'kopi');
-        for (let i = 1; i <= 4; i++) {
-            document.getElementById('chat' + i).innerText = `"Hatur nuhun Bos kopina! Semangat kerja AI naek 200%!"`;
+        // Tangan Stickman
+        ctx.beginPath();
+        if (modeGlobal === 'JOGET') {
+            // Tangan angkat joget
+            const tanganY = Math.sin(frame * 0.3 + index) * 18;
+            ctx.moveTo(cx - 28, cy - 10 + tanganY);
+            ctx.lineTo(cx, cy + 10);
+            ctx.lineTo(cx + 28, cy - 10 - tanganY);
+        } else if (modeGlobal === 'PANIK' || modeGlobal === 'SETRUM') {
+            // Tangan angkat panik
+            ctx.moveTo(cx - 25, cy - 25);
+            ctx.lineTo(cx, cy + 10);
+            ctx.lineTo(cx + 25, cy - 25);
+        } else if (s.status === 'TIDUR') {
+            ctx.moveTo(cx - 15, cy + 38);
+            ctx.lineTo(cx + 15, cy + 38);
+        } else {
+            // Ngetik cepat di laptop
+            const ketik = Math.sin(frame * 0.5 + index) * 4;
+            ctx.moveTo(cx - 20, cy + 15);
+            ctx.lineTo(cx - 10, cy + 32 + ketik);
+            ctx.moveTo(cx + 20, cy + 15);
+            ctx.lineTo(cx + 10, cy + 32 - ketik);
         }
-        ngomongSunda("Hatur nuhun Bos kopina! Karyawan AI makin gacor digawe na!", 1.15);
+        ctx.stroke();
+
+        // Kepala Stickman
+        const headX = (s.status === 'TIDUR' && modeGlobal === 'NORMAL') ? cx + 18 : cx;
+        const headY = (s.status === 'TIDUR' && modeGlobal === 'NORMAL') ? cy + 12 : cy - 26;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(headX, headY, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Ekspresi Wajah Gelo
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        if (modeGlobal === 'SETRUM') {
+            ctx.fillText('X   X', headX, headY - 2);
+            ctx.fillText('〰️', headX, headY + 10);
+        } else if (modeGlobal === 'JOGET' || modeGlobal === 'MAKAN') {
+            ctx.fillText('^   ^', headX, headY - 2);
+            ctx.fillText('😁', headX, headY + 11);
+        } else if (modeGlobal === 'PANIK') {
+            ctx.fillText('O   O', headX, headY - 2);
+            ctx.fillText('😱', headX, headY + 11);
+        } else if (s.status === 'TIDUR') {
+            ctx.fillText('-   -', headX, headY - 2);
+            ctx.fillText('Zzz', headX + 24, headY - 18);
+        } else {
+            // Mata melotot kocak
+            ctx.fillText('◉   ◉', headX, headY - 2);
+            ctx.fillText('▽', headX, headY + 10);
+        }
+
+        // Nama & Peran di Bawah Meja
+        ctx.fillStyle = s.warna;
+        ctx.font = 'bold 12px Segoe UI';
+        ctx.fillText(s.nama, s.x, s.y + 120);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px Segoe UI';
+        ctx.fillText(s.peran, s.x, s.y + 135);
+
+        // Balon Kata di Atas Kepala
+        gambarBalonKata(s.x, headY - 38, s.balon, s.warna);
+
+        ctx.restore();
     }
 
-    // Jalankan pertama kali lalu ulang otomatis tiap 4.8 detik
-    tambahLog('Sistem Antigravity', '4 Agen Karyawan AI SPPBE berhasil diaktifkan. Mode tonton otomatis berjalan...');
-    setTimeout(siklusKaryawanAI, 1000);
-    setInterval(siklusKaryawanAI, 4800);
+    function gambarBalonKata(x, y, teks, warnaBorder) {
+        ctx.save();
+        ctx.font = 'bold 10.5px Segoe UI';
+        const maxW = 145;
+        const kata = teks.split(' ');
+        let baris = [];
+        let barisSekarang = '';
+
+        kata.forEach(k => {
+            if (ctx.measureText(barisSekarang + k).width < maxW) {
+                barisSekarang += k + ' ';
+            } else {
+                baris.push(barisSekarang.trim());
+                barisSekarang = k + ' ';
+            }
+        });
+        baris.push(barisSekarang.trim());
+
+        const tinggiBox = baris.length * 14 + 10;
+        const topY = y - tinggiBox;
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = warnaBorder;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x - 76, topY, 152, tinggiBox, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        baris.forEach((b, i) => {
+            ctx.fillText(b, x, topY + 14 + (i * 14));
+        });
+        ctx.restore();
+    }
+
+    function loopAnimasi() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Banner Kantor di Atas Canvas
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(15, 12, canvas.width - 30, 32);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 13px Segoe UI';
+        ctx.textAlign = 'center';
+        ctx.fillText('🏢 PT. ANTIGRAVITY SABLENG SUKABUMI — DIVISI KARYAWAN AI GELO', canvas.width / 2, 33);
+
+        if (timerMode > 0) {
+            timerMode--;
+            if (timerMode === 0) {
+                modeGlobal = 'NORMAL';
+                stimen[2].status = 'TIDUR'; // Dadang balik tidur lagi
+            }
+        }
+
+        stimen.forEach((s, i) => gambarStimen(s, i));
+        requestAnimationFrame(loopAnimasi);
+    }
+
+    // Drama Otomatis Tiap 6 Detik Kalau Bos Lagi Diam
+    const dramaAcak = [
+        () => {
+            stimen[0].balon = "Literally kodinganna nge-bug, salah saha ieu?!";
+            stimen[3].balon = "Salah maneh Ujang! Ulah nyalahkeun server!";
+            tambahChat('Stimen Ujang & Euis', 'Debat kusir soal kodingan error padahal salah ngetik titik koma.', 'ujang');
+        },
+        () => {
+            stimen[1].balon = "Info warkop: harga bala-bala naek jadi dua rebu!";
+            stimen[2].status = 'KERJA';
+            stimen[2].balon = "Hah?! Bala-bala naek?! Mending sare deui ah!";
+            tambahChat('Stimen Asep (Gosip)', 'Nyebarkeun gosip harga gorengan di grup kantor AI.', 'asep');
+            setTimeout(() => { stimen[2].status = 'TIDUR'; }, 3000);
+        },
+        () => {
+            stimen[3].balon = "Kas kantor tinggal sakieu, ulah loba teuing jajan!";
+            stimen[0].balon = "Pelit pisan bendahara AI teh euy!";
+            tambahChat('Stimen Euis (Galak)', 'Ngomel-ngomel bari ngitung duit receh dina laci.', 'euis');
+        }
+    ];
+
+    setInterval(() => {
+        if (modeGlobal === 'NORMAL') {
+            const acak = dramaAcak[Math.floor(Math.random() * dramaAcak.length)];
+            acak();
+        }
+    }, 6500);
+
+    // ================= TOMBOL PERINTAH BOS =================
+
+    function aksiProyek() {
+        modeGlobal = 'NORMAL';
+        stimen[2].status = 'KERJA';
+        timerMode = 240;
+
+        stimen[0].balon = "Gaskeun! Nyieun aplikasi tuyul digital!";
+        stimen[1].balon = "Riset pasar: targetna sultan warkop!";
+        stimen[2].balon = "Siap melek demi proyek kaya mendadak!";
+        stimen[3].balon = "Modalna nol rupiah, untungna miliaran!";
+
+        tambahChat('👑 PERINTAH BOS', 'Bos mere tugas: "Bikinkeun proyek kaya mendadak ayeuna keneh!"', 'bos');
+        tambahChat('Tim Stimen AI', 'Kabeh stimen langsung ngetik ngebut bari halu!', 'ujang');
+        ngomong("Siap Bos! Urang gaskeun proyek kaya mendadak, modal nol untung miliaran!", 1.15);
+    }
+
+    function aksiSetrum() {
+        modeGlobal = 'SETRUM';
+        stimen[2].status = 'KERJA';
+        timerMode = 150;
+
+        stimen[0].balon = "BZZZT! RAM AING KONSLET BOS!";
+        stimen[1].balon = "AMPUN BOS! BUUK AING JIGRAK!";
+        stimen[2].balon = "ADUH! HUDANG! TEU SARE DEUI BOS!";
+        stimen[3].balon = "LISTRIKNA MAHAL BOS ULAH DISETRUM!";
+
+        tambahChat('⚡ SETRUM BOS', 'Bos mencet tombol setrum kejut listrik ka meja Stimen Dadang nu keur ngorok!', 'bos');
+        ngomong("Aduh ampun Bos! Ulah disetrum, Stimen Dadang langsung hudang ieu mah!", 1.35);
+    }
+
+    function aksiGorengan() {
+        modeGlobal = 'MAKAN';
+        stimen[2].status = 'KERJA';
+        timerMode = 220;
+        kas = Math.max(0, kas - 5000);
+        document.getElementById('kasKantor').innerText = `Rp ${kas.toLocaleString('id-ID')}`;
+
+        stimen[0].balon = "Nyam nyam! Gehu pedas mantap!";
+        stimen[1].balon = "Cengekna loba pisan euy seuhah!";
+        stimen[2].balon = "Alhamdulillah rezeki anak soleh!";
+        stimen[3].balon = "Kas kantor potong lima rebu keur gorengan!";
+
+        tambahChat('🍌 TRAKTIR GORENGAN', 'Bos ngalungkeun sakresekeun bala-bala & gehu pedas ka tengah kantor!', 'dadang');
+        ngomong("Hatur nuhun Bos bala-bala na! Seuhah pisan cengekna euy!", 1.1);
+    }
+
+    function aksiSidak() {
+        modeGlobal = 'PANIK';
+        stimen[2].status = 'KERJA';
+        timerMode = 200;
+
+        stimen[0].balon = "PURA-PURA NGETIK CEPET! TAK TAK TAK!";
+        stimen[1].balon = "TUTUP TIKTOK! BUKA EXCEL BOS DATANG!";
+        stimen[2].balon = "HAMPURA BOS PANON KELILIPAN TADI!";
+        stimen[3].balon = "LAPORAN KEUANGAN AMAN BOS SUMPAH!";
+
+        tambahChat('🚨 SIDAK MENDADAK', 'Bos asup ka ruangan bari melotot! Kabeh stimen langsung panik pura-pura rajin!', 'bos');
+        ngomong("Waduh Bos datang! Tutup TikTok, pura-pura digawe rajin euy!", 1.3);
+    }
+
+    function aksiJoget() {
+        modeGlobal = 'JOGET';
+        stimen[2].status = 'KERJA';
+        timerMode = 260;
+
+        stimen[0].balon = "TARIK SIS! SEMONGKO!";
+        stimen[1].balon = "GOYANG TERUS KANG UJANG!";
+        stimen[2].balon = "ASIK JOGET DARIPADA NGODING!";
+        stimen[3].balon = "TARIK MANG! LUPAKEUN CICILAN!";
+
+        tambahChat('💃 MODE JOGET GELO', 'Bos nyetel musik dangdut koplo full volume di kantor AI!', 'asep');
+        ngomong("Tarik sis semongko! Goyang terus kabeh karyawan AI!", 1.25);
+    }
+
+    function aksiPotongGaji() {
+        modeGlobal = 'PANIK';
+        stimen[2].status = 'KERJA';
+        timerMode = 200;
+        kas += 15000;
+        document.getElementById('kasKantor').innerText = `Rp ${kas.toLocaleString('id-ID')}`;
+
+        stimen[0].balon = "YA ALLAH GAJI VIRTUAL DIPOTONG!";
+        stimen[1].balon = "KUMAHA MEULI KUOTA ATUH BOS?!";
+        stimen[2].balon = "MENDING MOGOK SARE DEUI WEH!";
+        stimen[3].balon = "MANTAP BOS! KAS KANTOR NAMBAH!";
+
+        tambahChat('💸 POTONG GAJI', 'Bos motong gaji virtual karyawan AI sabab loba teuing heureuy!', 'euis');
+        ngomong("Ampun Bos ulah dipotong gajina, kumaha meuli kopi hideung atuh!", 1.2);
+    }
+
+    // Mulai
+    tambahChat('Sistem Antigravity', '4 Stimen Gelo geus asup kantor! Klik tombol di handap keur ngerjakeun maranehna.', 'bos');
+    loopAnimasi();
 </script>
 
 </body>
