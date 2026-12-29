@@ -3,943 +3,613 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARCADE SPIN SUNDA - Grid 6x5 Tumble Edition</title>
+    <title>TETRIS SATPAM & TUKANG GAS - Offline Edition</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
         }
         body {
-            background-color: #121212;
+            background: radial-gradient(circle at top, #1e293b, #090d16);
             color: #ffffff;
-            overflow-x: hidden;
-        }
-        /* Header Atas */
-        .topbar {
-            background-color: #1a1a1d;
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #2c2c30;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .logo {
-            font-size: 24px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            background: linear-gradient(90deg, #ff3b30, #ffcc00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .wallet-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .saldo {
-            background: #252529;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 14px;
-            border: 1px solid #3a3a40;
-        }
-        .saldo span {
-            color: #10b981;
-            font-weight: bold;
-        }
-        .btn-topup {
-            background-color: #e11d48;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .btn-suara {
-            background-color: #0284c7;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        /* Teks Berjalan Gosip Warkop */
-        .marquee-bar {
-            background-color: #291d00;
-            color: #fbbf24;
-            padding: 6px 0;
-            font-size: 13px;
-            font-weight: bold;
-            border-bottom: 1px solid #f59e0b;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .marquee-text {
-            display: inline-block;
-            padding-left: 100%;
-            animation: jalanTeks 24s linear infinite;
-        }
-        @keyframes jalanTeks {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
-        }
-
-        /* Navigasi Menu Utama */
-        .navbar {
-            background-color: #202024;
             display: flex;
             justify-content: center;
-            gap: 25px;
-            padding: 12px 0;
-            border-bottom: 1px solid #2e2e34;
-            font-size: 14px;
-            font-weight: 600;
-            overflow-x: auto;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
         }
-        .nav-item {
-            color: #a1a1aa;
-            cursor: pointer;
-            padding: 4px 8px;
-            white-space: nowrap;
-        }
-        .nav-item.active {
-            color: #ef4444;
-            border-bottom: 2px solid #ef4444;
-        }
-
-        /* Layout Utama */
-        .container {
+        .arena-game {
             display: flex;
-            max-width: 1320px;
-            margin: 20px auto;
-            padding: 0 16px;
             gap: 20px;
-        }
-
-        /* Sidebar Kiri */
-        .sidebar {
-            width: 235px;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .provider-btn {
-            background-color: #1e1e22;
-            border: 1px solid #2e2e34;
-            color: #e4e4e7;
-            padding: 13px 15px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-            transition: 0.2s;
-        }
-        .provider-btn:hover, .provider-btn.active {
-            border-color: #ef4444;
-            background-color: #27272c;
-        }
-        .badge-promo {
-            background-color: #0ea5e9;
-            color: white;
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-        .badge-hot {
-            background-color: #ef4444;
-            color: white;
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-
-        /* Area Katalog */
-        .main-content {
-            flex-grow: 1;
-        }
-        .filter-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            gap: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 3px solid #38bdf8;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
             flex-wrap: wrap;
-        }
-        .filter-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .tag {
-            background-color: #1e1e22;
-            border: 1px solid #2e2e34;
-            color: #d4d4d8;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .tag.active {
-            background-color: #2e2e34;
-            border-color: #f59e0b;
-            color: #fbbf24;
-        }
-        .search-box {
-            background-color: #1e1e22;
-            border: 1px solid #2e2e34;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            width: 230px;
-        }
-
-        /* Grid Kartu Game */
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-            gap: 15px;
-        }
-        .game-card {
-            background-color: #1e1e22;
-            border-radius: 10px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.2s;
-            border: 1px solid #2a2a30;
-        }
-        .game-card:hover {
-            transform: translateY(-5px);
-            border-color: #f59e0b;
-        }
-        .game-thumb {
-            height: 145px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
-            font-size: 48px;
-            position: relative;
-        }
-        .game-studio-tag {
-            position: absolute;
-            bottom: 6px;
-            left: 6px;
-            background: rgba(0,0,0,0.65);
-            color: #e4e4e7;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-        .game-badge {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            background: rgba(0,0,0,0.75);
-            color: #fbbf24;
-            font-size: 10px;
-            padding: 3px 6px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-        .game-title {
-            padding: 10px 8px;
-            font-size: 12.5px;
-            font-weight: 600;
-            text-align: center;
-            background-color: #18181b;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Pop-up Modal Mesin Slot 6x5 */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 10px;
-        }
-        .mesin-slot {
-            background: linear-gradient(180deg, #1e1b4b, #1e1e2e);
-            border: 3px solid #f59e0b;
-            border-radius: 16px;
-            padding: 18px;
-            text-align: center;
+            max-width: 780px;
             width: 100%;
-            max-width: 580px;
+        }
+        /* Area Papan Tetris Kiri */
+        .papan-wrapper {
             position: relative;
-            box-shadow: 0 0 35px rgba(245, 158, 11, 0.45);
-        }
-        .mesin-slot.jackpot-shake {
-            animation: getar 0.35s ease-in-out 2;
-            border-color: #10b981;
-            box-shadow: 0 0 45px rgba(16, 185, 129, 0.9);
-        }
-        @keyframes getar {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            75% { transform: translateX(8px); }
-        }
-        .close-modal {
-            position: absolute;
-            top: 10px;
-            right: 16px;
-            color: #aaa;
-            font-size: 26px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        .status-bar-game {
-            display: flex;
-            justify-content: space-between;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 8px 14px;
-            border-radius: 8px;
-            margin: 10px 0;
-            font-size: 13px;
-            border: 1px solid #3f3f46;
-        }
-        /* Grid 6 Kolom x 5 Baris (30 Kotak) */
-        .papan-6x5 {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
-            background: #0f172a;
-            padding: 10px;
+            background: #020617;
+            border: 4px solid #475569;
             border-radius: 12px;
-            border: 2px solid #d97706;
-            margin-bottom: 12px;
+            padding: 6px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
         }
-        .sel-grid {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            height: 56px;
+        canvas {
+            display: block;
+            background-color: #0b1120;
+            border-radius: 6px;
+        }
+        /* Overlay Mulai / Game Over */
+        .overlay-layar {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 6, 23, 0.88);
             display: flex;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            user-select: none;
-            transition: transform 0.15s, background-color 0.2s;
-            position: relative;
-        }
-        .sel-grid.pecah {
-            background-color: #f59e0b !important;
-            border-color: #fef08a !important;
-            transform: scale(1.15);
-            box-shadow: 0 0 15px #fbbf24;
-            z-index: 2;
-        }
-        .sel-grid.pengali {
-            background: radial-gradient(circle, #7e22ce, #3b0764);
-            border: 2px solid #e879f9;
-            font-size: 16px;
-            font-weight: 900;
-            color: #fef08a;
-            text-shadow: 0 0 6px #d946ef;
-        }
-
-        .bet-selector {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-        .bet-btn {
-            background: #2a2a3c;
-            border: 1px solid #555;
-            color: #ddd;
-            padding: 7px 12px;
+            text-align: center;
+            padding: 20px;
             border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
         }
-        .bet-btn.active {
-            background: #f59e0b;
-            color: #000;
-            border-color: #fbbf24;
+        .overlay-layar h2 {
+            color: #fbbf24;
+            font-size: 24px;
+            margin-bottom: 10px;
         }
-        .bet-btn.all-in {
-            border-color: #ef4444;
-            color: #f87171;
+        .overlay-layar p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.4;
         }
-        .bet-btn.all-in.active {
-            background: #ef4444;
-            color: #fff;
-        }
-
-        .btn-putar {
-            background: linear-gradient(180deg, #10b981, #059669);
-            border: none;
-            color: #fff;
+        .btn-mulai {
+            background: linear-gradient(180deg, #22c55e, #15803d);
+            border: 2px solid #86efac;
+            color: white;
+            font-size: 18px;
             font-weight: 900;
-            font-size: 16px;
-            padding: 14px;
+            padding: 14px 28px;
             border-radius: 50px;
             cursor: pointer;
-            width: 100%;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+        }
+        .btn-mulai:hover {
+            transform: scale(1.05);
+        }
+
+        /* Panel Kanan (Karakter Satpam, Skor, & Tombol Mouse) */
+        .panel-kanan {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .header-judul {
+            text-align: center;
+            background: #1e293b;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .header-judul h1 {
+            font-size: 18px;
+            color: #38bdf8;
             letter-spacing: 0.5px;
         }
-        .btn-putar:disabled {
-            background: #555;
-            color: #888;
-            box-shadow: none;
-            cursor: not-allowed;
+        .header-judul span {
+            font-size: 12px;
+            color: #94a3b8;
         }
-        .info-menang {
-            margin-top: 10px;
-            font-size: 14px;
-            color: #fbbf24;
-            min-height: 36px;
-            font-weight: bold;
+
+        /* Kartu Karakter Pak Satpam */
+        .kartu-satpam {
+            background: linear-gradient(135deg, #1e3a8a, #172554);
+            border: 2px solid #60a5fa;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar-satpam {
+            font-size: 44px;
+            background: #0f172a;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 2px solid #fbbf24;
+            flex-shrink: 0;
+        }
+        .dialog-satpam {
+            font-size: 12.5px;
+            color: #fef08a;
+            font-weight: 600;
             line-height: 1.3;
         }
 
-        .emoji-jatuh {
-            position: fixed;
-            top: -50px;
-            font-size: 30px;
-            z-index: 2000;
-            pointer-events: none;
-            animation: jatuh 2.2s linear forwards;
+        /* Kotak Skor & Balok Berikutnya */
+        .info-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
         }
-        @keyframes jatuh {
-            to {
-                transform: translateY(110vh) rotate(360deg);
-                opacity: 0;
-            }
+        .stat-box {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+        .stat-box small {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+        .stat-box strong {
+            font-size: 20px;
+            color: #10b981;
         }
 
-        @media (max-width: 768px) {
-            .container { flex-direction: column; }
-            .sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
-            .provider-btn { white-space: nowrap; }
-            .sel-grid { height: 46px; font-size: 24px; }
+        /* Tombol Kontrol Mouse Besar (Pengganti Keyboard) */
+        .kontrol-mouse {
+            background: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .kontrol-mouse p {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .grid-tombol {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .btn-ctrl {
+            background: linear-gradient(180deg, #334155, #1e293b);
+            border: 2px solid #64748b;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 14px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #0f172a;
+        }
+        .btn-ctrl:active {
+            transform: translateY(2px);
+            box-shadow: none;
+            background: #0284c7;
+        }
+        .btn-putar {
+            background: linear-gradient(180deg, #f59e0b, #d97706);
+            border-color: #fde047;
+            color: #000;
+        }
+        .btn-jatuh {
+            grid-column: span 3;
+            background: linear-gradient(180deg, #e11d48, #be123c);
+            border-color: #fda4af;
+            font-size: 14px;
+            padding: 11px;
+        }
+
+        .bar-bawah {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-opsi {
+            flex: 1;
+            background: #0284c7;
+            border: none;
+            color: white;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
-    <div class="topbar">
-        <div class="logo">ARCADE SPIN SUNDA</div>
-        <div class="wallet-box">
-            <button class="btn-suara" id="btnToggleSuara" onclick="toggleSuara()">🔊 Suara: ON</button>
-            <div class="saldo">Poin: <span id="poinHeader">100.000</span></div>
-            <button class="btn-topup" onclick="isiUlang()">+ Isi Ulang 50rb</button>
+<div class="arena-game">
+    <!-- Papan Utama Tetris -->
+    <div class="papan-wrapper">
+        <canvas id="papanTetris" width="300" height="600"></canvas>
+        
+        <div class="overlay-layar" id="layarOverlay">
+            <div style="font-size: 50px; margin-bottom: 10px;">👮‍♂️🛢️</div>
+            <h2 id="judulOverlay">TETRIS POS SATPAM & GAS LPG</h2>
+            <p id="teksOverlay">Rapikeun tabung gas jeung alat ronda ulah nepi ka numpuk ka luhur! Bisa diklik make mouse.</p>
+            <button class="btn-mulai" onclick="mulaiGame()">▶️ GASKEUN RONDA!</button>
         </div>
     </div>
 
-    <!-- Running Text Gosip Warkop -->
-    <div class="marquee-bar">
-        <div class="marquee-text">
-            🔥 INFO SULTAN WARKOP: Mang Ujang kakara menang Sketer 50.000 Poin bari ngopi hideung! &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
-            ⚡ SISTEM BARU 6x5 RUNTUH: Minimal 8 simbol kembar langsung pecah + petir pengali! &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
-            😂 PERINGATAN: Nu eleh ulah banting mouse, ieu mah poin gratisan bro!
+    <!-- Panel Kontrol & Pak Satpam -->
+    <div class="panel-kanan">
+        <div class="header-judul">
+            <h1>👮‍♂️ POS RONDA & GAS LPG 🛢️</h1>
+            <span>Edisi Realistis Kontrol Mouse</span>
         </div>
-    </div>
 
-    <!-- Navigasi Utama -->
-    <div class="navbar">
-        <div class="nav-item">🏠 BERANDA</div>
-        <div class="nav-item active">🎰 ARCADE SPIN 6x5 (24)</div>
-        <div class="nav-item">🎲 DADU ACAK</div>
-        <div class="nav-item">💎 KOLEKSI PERMATA</div>
-        <div class="nav-item">🏆 PAPAN SKOR</div>
-    </div>
+        <div class="kartu-satpam">
+            <div class="avatar-satpam" id="ikonSatpam">👮‍♂️</div>
+            <div class="dialog-satpam" id="kataSatpam">"Siap komandan! Rapikeun tabung gas melonna ulah nepi ka bocor!"</div>
+        </div>
 
-    <!-- Konten Utama -->
-    <div class="container">
-        <!-- Sidebar Kiri (6 Studio Populer) -->
-        <div class="sidebar">
-            <div class="provider-btn active" onclick="filterStudio('Semua', this)">
-                <span>🎮 Semua Game (24)</span>
-                <span class="badge-hot">ALL</span>
+        <div class="info-stats">
+            <div class="stat-box">
+                <small>SKOR RONDA</small>
+                <strong id="skor">0</strong>
             </div>
-            <div class="provider-btn" onclick="filterStudio('Pragmatic Arcade', this)">
-                <span>⚡ Pragmatic Arcade</span>
-                <span class="badge-promo">PROMO</span>
-            </div>
-            <div class="provider-btn" onclick="filterStudio('PG Arcade', this)">
-                <span>🐉 PG Arcade</span>
-                <span class="badge-hot">HOT</span>
-            </div>
-            <div class="provider-btn" onclick="filterStudio('Jili Spin', this)">
-                <span>🐯 Jili Spin</span>
-            </div>
-            <div class="provider-btn" onclick="filterStudio('Habanero Fun', this)">
-                <span>🌶️ Habanero Fun</span>
-            </div>
-            <div class="provider-btn" onclick="filterStudio('NoLimit Arcade', this)">
-                <span>💀 NoLimit Arcade</span>
-            </div>
-            <div class="provider-btn" onclick="filterStudio('Micro Classic', this)">
-                <span>🍒 Micro Classic</span>
-                <span class="badge-promo">BARU</span>
+            <div class="stat-box">
+                <small>BARIS RAPI</small>
+                <strong id="baris" style="color: #fbbf24;">0</strong>
             </div>
         </div>
 
-        <!-- Area Katalog -->
-        <div class="main-content">
-            <div class="filter-bar">
-                <div class="filter-tags">
-                    <div class="tag active" onclick="filterTag('Semua', this)">🔥 Semua (24)</div>
-                    <div class="tag" onclick="filterTag('Mega Hot', this)">⚡ Mega Hot</div>
-                    <div class="tag" onclick="filterTag('Buah & Permen', this)">🍭 Buah & Permen</div>
-                    <div class="tag" onclick="filterTag('Naga & Dewa', this)">🐉 Naga & Dewa</div>
-                </div>
-                <input type="text" class="search-box" id="cariGame" placeholder="Cari dari 24 judul game..." onkeyup="cariNamaGame()">
+        <!-- Tombol Mouse Besar -->
+        <div class="kontrol-mouse">
+            <p>🖱️ TOMBOL KONTROL MOUSE</p>
+            <div class="grid-tombol">
+                <button class="btn-ctrl" onclick="geserKiri()">⬅️ Kiri</button>
+                <button class="btn-ctrl btn-putar" onclick="putarBalok()">🔄 Putar</button>
+                <button class="btn-ctrl" onclick="geserKanan()">Kanan ➡️</button>
+                <button class="btn-ctrl" style="grid-column: span 3; font-size: 14px; padding: 10px;" onclick="turunSatu()">⬇️ Turun Pelan</button>
+                <button class="btn-ctrl btn-jatuh" onclick="jatuhLangsung()">⚡ JATUHKAN LANGSUNG</button>
             </div>
+        </div>
 
-            <!-- Grid Kartu Game -->
-            <div class="game-grid" id="gridGame"></div>
+        <div class="bar-bawah">
+            <button class="btn-opsi" id="btnSuara" onclick="toggleSuara()">🔊 Suara: ON</button>
+            <button class="btn-opsi" style="background: #475569;" onclick="mulaiGame()">🔄 Ulangi</button>
         </div>
     </div>
+</div>
 
-    <!-- Modal Pop-up Mesin Slot 6x5 Runtuh -->
-    <div class="modal-overlay" id="modalGame">
-        <div class="mesin-slot" id="boxMesin">
-            <span class="close-modal" onclick="tutupGame()">×</span>
-            <h2 id="judulGameModal" style="color: #f59e0b; font-size: 19px;">Gates of Olympus 1000</h2>
-            <p id="studioGameModal" style="font-size: 11px; color: #38bdf8; font-weight: bold;">PRAGMATIC ARCADE • MINIMAL 8 KEMBAR PECAH</p>
-            
-            <div class="status-bar-game">
-                <span>Saldo: <strong id="poinModal" style="color: #10b981;">100.000</strong></span>
-                <span>Total Pengali: <strong id="totalPengali" style="color: #e879f9;">1x</strong></span>
-                <span>Menang: <strong id="menangPutaran" style="color: #fbbf24;">0</strong></span>
-            </div>
-            
-            <!-- Papan 6x5 (30 Kotak) -->
-            <div class="papan-6x5" id="papanGrid"></div>
+<script>
+    const canvas = document.getElementById('papanTetris');
+    const ctx = canvas.getContext('2d');
+    const KOLOM = 10;
+    const BARIS = 20;
+    const UKURAN = 30; // 10x30 = 300px, 20x30 = 600px
 
-            <!-- Pilihan Taruhan -->
-            <div class="bet-selector">
-                <button class="bet-btn active" onclick="pilihBet(200, this)">200 Poin</button>
-                <button class="bet-btn" onclick="pilihBet(1000, this)">1.000 Poin</button>
-                <button class="bet-btn" onclick="pilihBet(5000, this)">5.000 Poin</button>
-                <button class="bet-btn all-in" onclick="pilihBet('ALL', this)">🔥 ALL IN</button>
-            </div>
+    // Tema Balok Realistis (Tabung Gas 3kg Hijau, Gas 12kg Biru, Alat Satpam)
+    const TEMA_BALOK = [
+        null,
+        { warna1: '#4ade80', warna2: '#15803d', border: '#bbf7d0', ikon: '🛢️', nama: 'Gas Melon 3kg' },   // I - Tabung Melon
+        { warna1: '#60a5fa', warna2: '#1d4ed8', border: '#bfdbfe', ikon: '🧯', nama: 'Tabung Biru' },     // J - Tabung Biru
+        { warna1: '#facc15', warna2: '#a16207', border: '#fef08a', ikon: '🔦', nama: 'Senter Ronda' },    // L - Senter Satpam
+        { warna1: '#f87171', warna2: '#b91c1c', border: '#fecaca', ikon: '🚨', nama: 'Sirine Pos' },      // O - Sirine
+        { warna1: '#c084fc', warna2: '#6b21a8', border: '#e9d5ff', ikon: '📻', nama: 'HT Satpam' },       // S - HT Walkie Talkie
+        { warna1: '#fb923c', warna2: '#c2410c', border: '#fed7aa', ikon: '🔒', nama: 'Gembok Gerbang' },  // T - Gembok
+        { warna1: '#2dd4bf', warna2: '#0f766e', border: '#99f6e4', ikon: '🪖', nama: 'Helm Satpam' }      // Z - Helm
+    ];
 
-            <button class="btn-putar" id="btnPutar" onclick="mulaiPutaran()">🔄 PUTAR GRID 6x5 (200 Poin)</button>
-            <div class="info-menang" id="infoMenang">8 simbol kembar di mana saja langsung pecah & runtuh!</div>
-        </div>
-    </div>
+    const BENTUK = [
+        [],
+        [[0,1,0,0],[0,1,0,0],[0,1,0,0],[0,1,0,0]], // I
+        [[2,0,0],[2,2,2],[0,0,0]],                 // J
+        [[0,0,3],[3,3,3],[0,0,0]],                 // L
+        [[4,4],[4,4]],                             // O
+        [[0,5,5],[5,5,0],[0,0,0]],                 // S
+        [[0,6,0],[6,6,6],[0,0,0]],                 // T
+        [[7,7,0],[0,7,7],[0,0,0]]                  // Z
+    ];
 
-    <script>
-        // 24 Judul Game Lengkap (6 Simbol per Game agar Pas untuk Grid 6x5)
-        const daftarGame = [
-            // Pragmatic Arcade
-            { nama: "Gates of Olympus 1000", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "⚡", warna: "linear-gradient(135deg, #2563eb, #1e3a8a)", simbol: ['👑', '⏳', '💍', '🏆', '💎', '🔷'] },
-            { nama: "Sweet Bonanza Xmas", studio: "Pragmatic Arcade", tag: "Buah & Permen", ikon: "🍭", warna: "linear-gradient(135deg, #ec4899, #8b5cf6)", simbol: ['🍭', '❤️', '🍇', '🍉', '🍎', '🍌'] },
-            { nama: "Starlight Princess", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "🌟", warna: "linear-gradient(135deg, #f43f5e, #be185d)", simbol: ['🌟', '💖', '🌙', '☀️', '👑', '💎'] },
-            { nama: "Sugar Rush 1000", studio: "Pragmatic Arcade", tag: "Buah & Permen", ikon: "🍬", warna: "linear-gradient(135deg, #fb7185, #f97316)", simbol: ['🍬', '🍩', '🧁', '🍓', '🍍', '🧸'] },
-            { nama: "Big Bass Bonanza", studio: "Pragmatic Arcade", tag: "Mega Hot", ikon: "🎣", warna: "linear-gradient(135deg, #0284c7, #0f766e)", simbol: ['🎣', '🐟', '🚤', '🧰', '💰', '🦞'] },
-            { nama: "Zeus vs Hades Gods", studio: "Pragmatic Arcade", tag: "Naga & Dewa", ikon: "🔥", warna: "linear-gradient(135deg, #dc2626, #1d4ed8)", simbol: ['⚡', '🔥', '🛡️', '⚔️', '🏛️', '🦅'] },
+    let papan = [];
+    let pemain = { pos: {x: 0, y: 0}, matrix: null, tipe: 1 };
+    let skor = 0;
+    let totalBaris = 0;
+    let gameBerjalan = false;
+    let suaraAktif = true;
+    let dropCounter = 0;
+    let dropInterval = 850; // Kecepatan turun santai biar enak diklik mouse
+    let lastTime = 0;
 
-            // PG Arcade
-            { nama: "Mahjong Ways 2", studio: "PG Arcade", tag: "Mega Hot", ikon: "🀄", warna: "linear-gradient(135deg, #16a34a, #065f46)", simbol: ['🀄', '🐉', '🧧', '🪙', '🎋', '🀅'] },
-            { nama: "Wild Bandito", studio: "PG Arcade", tag: "Mega Hot", ikon: "💀", warna: "linear-gradient(135deg, #9333ea, #4c1d95)", simbol: ['💀', '🎸', '🤠', '🌵', '💰', '🥃'] },
-            { nama: "Lucky Neko", studio: "PG Arcade", tag: "Naga & Dewa", ikon: "🐱", warna: "linear-gradient(135deg, #f59e0b, #b45309)", simbol: ['🐱', '🍣', '🏮', '🔔', '🪙', ' fans'] },
-            { nama: "Treasures of Aztec", studio: "PG Arcade", tag: "Naga & Dewa", ikon: "🗿", warna: "linear-gradient(135deg, #059669, #115e59)", simbol: ['🗿', '💎', '🐍', '☀️', '🏺', '🐆'] },
-            { nama: "Cocktail Nights", studio: "PG Arcade", tag: "Buah & Permen", ikon: "🍹", warna: "linear-gradient(135deg, #db2777, #701a75)", simbol: ['🍹', '🍋', '🍒', '🍇', '🥂', '🍸'] },
+    // Suara & Komentar Sunda Pak Satpam
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
 
-            // Jili Spin
-            { nama: "Super Ace Deluxe", studio: "Jili Spin", tag: "Mega Hot", ikon: "♠️", warna: "linear-gradient(135deg, #eab308, #854d0e)", simbol: ['♠️', '♥️', '♣️', '♦️', '👑', '🃏'] },
-            { nama: "Fortune Gems 3", studio: "Jili Spin", tag: "Naga & Dewa", ikon: "💎", warna: "linear-gradient(135deg, #06b6d4, #155e75)", simbol: ['💎', '💠', '🔷', '🔮', '✨', '👑'] },
-            { nama: "Boxing King", studio: "Jili Spin", tag: "Mega Hot", ikon: "🥊", warna: "linear-gradient(135deg, #ef4444, #7f1d1d)", simbol: ['🥊', '🏆', '🔔', '💪', '🔥', '🩳'] },
-            { nama: "Golden Empire", studio: "Jili Spin", tag: "Naga & Dewa", ikon: "👑", warna: "linear-gradient(135deg, #d97706, #78350f)", simbol: ['👑', '🏛️', '🦅', '💰', '☀️', '🗿'] },
+    function bunyiNada(freq, tipe, durasi, delay = 0) {
+        if (!suaraAktif) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = tipe;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + durasi);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + durasi);
+    }
 
-            // Habanero Fun
-            { nama: "Koi Gate", studio: "Habanero Fun", tag: "Naga & Dewa", ikon: "🐟", warna: "linear-gradient(135deg, #0ea5e9, #1e40af)", simbol: ['🐟', '🐉', '🌊', '🪷', '🪙', '🎋'] },
-            { nama: "Hot Hot Fruit", studio: "Habanero Fun", tag: "Buah & Permen", ikon: "🍉", warna: "linear-gradient(135deg, #e11d48, #9f1239)", simbol: ['🍉', '🍒', '🍋', '🍊', '7️⃣', '🍇'] },
-            { nama: "Fa Cai Shen Deluxe", studio: "Habanero Fun", tag: "Naga & Dewa", ikon: "🧧", warna: "linear-gradient(135deg, #dc2626, #991b1b)", simbol: ['🧧', '🏮', '🐉', '🪙', '🦁', '🍑'] },
+    function ngomongSunda(teks) {
+        document.getElementById('kataSatpam').innerText = `"${teks}"`;
+        if (!suaraAktif || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(teks);
+        u.lang = 'id-ID';
+        u.pitch = 1.05;
+        u.rate = 1.05;
+        window.speechSynthesis.speak(u);
+    }
 
-            // NoLimit Arcade
-            { nama: "Mental Arcade", studio: "NoLimit Arcade", tag: "Mega Hot", ikon: "🧠", warna: "linear-gradient(135deg, #4b5563, #111827)", simbol: ['🧠', '⚡', '🔬', '🗝️', '👁️', '💀'] },
-            { nama: "Tombstone RIP", studio: "NoLimit Arcade", tag: "Mega Hot", ikon: "🤠", warna: "linear-gradient(135deg, #92400e, #451a03)", simbol: ['🤠', '🐎', '🔫', '💰', '⭐', '🌵'] },
-            { nama: "Fire in the Hole", studio: "NoLimit Arcade", tag: "Naga & Dewa", ikon: "🧨", warna: "linear-gradient(135deg, #ea580c, #7c2d12)", simbol: ['🧨', '⛏️', '💎', '🏮', '💰', '🥾'] },
+    function toggleSuara() {
+        suaraAktif = !suaraAktif;
+        const btn = document.getElementById('btnSuara');
+        btn.innerText = suaraAktif ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+        btn.style.background = suaraAktif ? '#0284c7' : '#475569';
+    }
 
-            // Micro Classic
-            { nama: "777 Mega Deluxe", studio: "Micro Classic", tag: "Buah & Permen", ikon: "7️⃣", warna: "linear-gradient(135deg, #f59e0b, #92400e)", simbol: ['7️⃣', '🔔', '🍒', '🍋', '🍀', '💎'] },
-            { nama: "Lucky Twins Wilds", studio: "Micro Classic", tag: "Naga & Dewa", ikon: "🎎", warna: "linear-gradient(135deg, #e11d48, #be123c)", simbol: ['🎎', '🧧', '🪙', '🏮', '🐉', '🧨'] },
-            { nama: "Break Away Classic", studio: "Micro Classic", tag: "Buah & Permen", ikon: "🏒", warna: "linear-gradient(135deg, #3b82f6, #1e40af)", simbol: ['🏒', '🏆', '🥇', '⚡', '🔥', '🥅'] }
-        ];
+    // Menggambar 1 Kotak Balok Efek 3D Realistis + Ikon
+    function gambarKotak3D(x, y, tipeId) {
+        const tema = TEMA_BALOK[tipeId];
+        const px = x * UKURAN;
+        const py = y * UKURAN;
 
-        // Celetukan Sunda Kocak
-        const kataMenangBesar = [
-            "Hore sia menang! Sketer lebok ku sia, petirna nyamber mantap pisan!",
-            "Edan euy pecah beruntun! Cik atuh meuli gorengan jeung kopi!",
-            "Gacor kang! Kakek Zeus geus ngangkat leungeun mere rezeki!",
-            "Alhamdulillah sultan dadakan! Lebok tah poin loba!"
-        ];
+        // Gradasi 3D
+        const grad = ctx.createLinearGradient(px, py, px + UKURAN, py + UKURAN);
+        grad.addColorStop(0, tema.warna1);
+        grad.addColorStop(1, tema.warna2);
 
-        const kataMenangKecil = [
-            "Lumayan bro, pecah saeutik, lanjutkeun!",
-            "Asik aya nu pecah, ulah waka eureun!",
-            "Cukup keur meuli cireng mah ieu, gas terus!"
-        ];
+        ctx.fillStyle = grad;
+        ctx.fillRect(px + 1, py + 1, UKURAN - 2, UKURAN - 2);
 
-        const kataKalah = [
-            "Hakan ku sia, euweuh nu pecah! Coba deui bro!",
-            "Aduh euy, rungkad deui wae! Ngopi heula ngarah tenang!",
-            "Zonk bosku! Geus bejakeun ulah nekat teuing!",
-            "Teu acan hoki bro, pencet deui tombol putarna!"
-        ];
+        // Garis kilap atas & kiri (efek timbul)
+        ctx.strokeStyle = tema.border;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px + 2, py + 2, UKURAN - 4, UKURAN - 4);
 
-        let poin = 100000;
-        let modeBet = 200;
-        let simbolAktif = ['👑', '⏳', '💍', '🏆', '💎', '🔷'];
-        let sedangBerputar = false;
-        let suaraAktif = true;
-        let gridData = []; // Menyimpan 30 item grid (6x5)
+        // Gambar ikon barang di tengah balok
+        ctx.font = '18px Segoe UI Emoji';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tema.ikon, px + UKURAN / 2, py + UKURAN / 2 + 1);
+    }
 
-        function formatAngka(angka) {
-            return Math.floor(angka).toLocaleString('id-ID');
-        }
+    function gambarPapan() {
+        // Latar grid halus
+        ctx.fillStyle = '#0b1120';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        function pilihAcak(arrayKata) {
-            return arrayKata[Math.floor(Math.random() * arrayKata.length)];
-        }
-
-        function jeda(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
-
-        // Efek Suara Arkade
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        let audioCtx;
-
-        function bunyiNada(frekuensi, tipe, durasi, waktuMulai = 0) {
-            if (!suaraAktif) return;
-            if (!audioCtx) audioCtx = new AudioCtx();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = tipe;
-            osc.frequency.setValueAtTime(frekuensi, audioCtx.currentTime + waktuMulai);
-            gain.gain.setValueAtTime(0.14, audioCtx.currentTime + waktuMulai);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + waktuMulai + durasi);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(audioCtx.currentTime + waktuMulai);
-            osc.stop(audioCtx.currentTime + waktuMulai + durasi);
-        }
-
-        function efekJatuh() { bunyiNada(250 + Math.random() * 250, 'triangle', 0.06); }
-        function efekPecah(combo) {
-            const base = 440 + (combo * 110);
-            bunyiNada(base, 'sine', 0.15, 0);
-            bunyiNada(base * 1.25, 'triangle', 0.2, 0.08);
-        }
-        function efekPetir() {
-            bunyiNada(900, 'sawtooth', 0.1, 0);
-            bunyiNada(1200, 'square', 0.25, 0.08);
-        }
-        function efekMenangBesar() {
-            [523, 659, 784, 1046, 1318].forEach((f, i) => bunyiNada(f, 'triangle', 0.2, i * 0.1));
-        }
-        function efekKalah() {
-            bunyiNada(280, 'sawtooth', 0.2, 0);
-            bunyiNada(190, 'sawtooth', 0.35, 0.18);
-        }
-
-        function ngomongSunda(teks) {
-            if (!suaraAktif || !('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-            const ucapan = new SpeechSynthesisUtterance(teks);
-            ucapan.lang = 'id-ID';
-            ucapan.pitch = 1.15;
-            ucapan.rate = 1.05;
-            window.speechSynthesis.speak(ucapan);
-        }
-
-        function toggleSuara() {
-            suaraAktif = !suaraAktif;
-            const btn = document.getElementById('btnToggleSuara');
-            btn.innerText = suaraAktif ? '🔊 Suara: ON' : '🔇 Suara: OFF';
-            btn.style.backgroundColor = suaraAktif ? '#0284c7' : '#52525b';
-        }
-
-        function hujanEmoji() {
-            const ikon = ['⚡', '💸', '🎉', '💰', '💎', '🔥'];
-            for (let i = 0; i < 28; i++) {
-                const el = document.createElement('div');
-                el.className = 'emoji-jatuh';
-                el.innerText = ikon[Math.floor(Math.random() * ikon.length)];
-                el.style.left = Math.random() * 100 + 'vw';
-                el.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 3000);
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        for (let r = 0; r < BARIS; r++) {
+            for (let c = 0; c < KOLOM; c++) {
+                ctx.strokeRect(c * UKURAN, r * UKURAN, UKURAN, UKURAN);
             }
         }
 
-        function pilihBet(nilai, elemen) {
-            if (sedangBerputar) return;
-            modeBet = nilai;
-            document.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('active'));
-            elemen.classList.add('active');
-            updateTombolPutar();
-        }
+        // Gambar balok yang sudah menumpuk
+        papan.forEach((row, y) => {
+            row.forEach((val, x) => {
+                if (val !== 0) gambarKotak3D(x, y, val);
+            });
+        });
 
-        function updateTombolPutar() {
-            const btn = document.getElementById('btnPutar');
-            if (modeBet === 'ALL') {
-                btn.innerText = `🔥 GAS ALL-IN (${formatAngka(poin)} Poin)`;
-            } else {
-                btn.innerText = `🔄 PUTAR GRID 6x5 (${formatAngka(modeBet)} Poin)`;
-            }
-        }
-
-        function tampilkanGame(data) {
-            const grid = document.getElementById('gridGame');
-            grid.innerHTML = '';
-            data.forEach((game) => {
-                grid.innerHTML += `
-                    <div class="game-card" onclick="bukaGame('${game.nama}')">
-                        <div class="game-thumb" style="background: ${game.warna};">
-                            <span class="game-badge">6x5 TUMBLE</span>
-                            <span>${game.ikon}</span>
-                            <span class="game-studio-tag">${game.studio}</span>
-                        </div>
-                        <div class="game-title">${game.nama}</div>
-                    </div>
-                `;
+        // Gambar balok yang sedang jatuh
+        if (pemain.matrix) {
+            pemain.matrix.forEach((row, y) => {
+                row.forEach((val, x) => {
+                    if (val !== 0) gambarKotak3D(x + pemain.pos.x, y + pemain.pos.y, val);
+                });
             });
         }
+    }
 
-        function filterStudio(studio, elemen) {
-            document.querySelectorAll('.provider-btn').forEach(btn => btn.classList.remove('active'));
-            elemen.classList.add('active');
-            tampilkanGame(studio === 'Semua' ? daftarGame : daftarGame.filter(g => g.studio === studio));
-        }
+    function buatPapanKosong() {
+        return Array.from({ length: BARIS }, () => Array(KOLOM).fill(0));
+    }
 
-        function filterTag(tag, elemen) {
-            document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
-            elemen.classList.add('active');
-            tampilkanGame(tag === 'Semua' ? daftarGame : daftarGame.filter(g => g.tag === tag));
-        }
-
-        function cariNamaGame() {
-            const kataKunci = document.getElementById('cariGame').value.toLowerCase();
-            tampilkanGame(daftarGame.filter(g => g.nama.toLowerCase().includes(kataKunci) || g.studio.toLowerCase().includes(kataKunci)));
-        }
-
-        // Buat Item Acak untuk Grid 6x5 (Termasuk Peluang Bola Pengali)
-        function buatItemAcak() {
-            // 7% peluang muncul bola pengali petir/bom
-            if (Math.random() < 0.07) {
-                const daftarKali = [2, 3, 5, 8, 10, 15, 25, 50, 100];
-                const nilaiKali = daftarKali[Math.floor(Math.random() * daftarKali.length)];
-                return { jenis: 'pengali', nilai: nilaiKali, tampil: `⚡${nilaiKali}x` };
+    function tabrakan(papan, pemain) {
+        const m = pemain.matrix;
+        const o = pemain.pos;
+        for (let y = 0; y < m.length; ++y) {
+            for (let x = 0; x < m[y].length; ++x) {
+                if (m[y][x] !== 0 &&
+                   (papan[y + o.y] && papan[y + o.y][x + o.x]) !== 0) {
+                    return true;
+                }
             }
-            const sym = simbolAktif[Math.floor(Math.random() * simbolAktif.length)];
-            return { jenis: 'simbol', nilai: sym, tampil: sym };
         }
+        return false;
+    }
 
-        function renderPapanGrid(indeksPecah = []) {
-            const papan = document.getElementById('papanGrid');
-            papan.innerHTML = '';
-            gridData.forEach((item, idx) => {
-                let kelas = 'sel-grid';
-                if (item.jenis === 'pengali') kelas += ' pengali';
-                if (indeksPecah.includes(idx)) kelas += ' pecah';
-                papan.innerHTML += `<div class="${kelas}">${item.tampil}</div>`;
+    function gabungKePapan() {
+        pemain.matrix.forEach((row, y) => {
+            row.forEach((val, x) => {
+                if (val !== 0) {
+                    papan[y + pemain.pos.y][x + pemain.pos.x] = val;
+                }
             });
+        });
+    }
+
+    function bersihkanBaris() {
+        let jumlahBarisHapus = 0;
+        outer: for (let y = papan.length - 1; y >= 0; --y) {
+            for (let x = 0; x < papan[y].length; ++x) {
+                if (papan[y][x] === 0) continue outer;
+            }
+            const row = papan.splice(y, 1)[0].fill(0);
+            papan.unshift(row);
+            ++y;
+            jumlahBarisHapus++;
         }
 
-        function bukaGame(nama) {
-            const gameDipilih = daftarGame.find(g => g.nama === nama);
-            simbolAktif = gameDipilih.simbol;
-            document.getElementById('judulGameModal').innerText = gameDipilih.nama;
-            document.getElementById('studioGameModal').innerText = `${gameDipilih.studio.toUpperCase()} • GRID 6x5 RUNTUH`;
-            document.getElementById('totalPengali').innerText = '1x';
-            document.getElementById('menangPutaran').innerText = '0';
-            document.getElementById('infoMenang').innerText = "Minimal 8 simbol kembar langsung pecah!";
+        if (jumlahBarisHapus > 0) {
+            const poinTambah = jumlahBarisHapus * 100 * jumlahBarisHapus;
+            skor += poinTambah;
+            totalBaris += jumlahBarisHapus;
+            document.getElementById('skor').innerText = skor;
+            document.getElementById('baris').innerText = totalBaris;
 
-            // Isi papan awal secara acak
-            gridData = Array.from({ length: 30 }, () => buatItemAcak());
-            renderPapanGrid();
-            updateTombolPutar();
-            document.getElementById('modalGame').style.display = 'flex';
+            // Efek suara & komentar Pak Satpam
+            [523, 659, 784, 1046].forEach((f, i) => bunyiNada(f, 'triangle', 0.15, i * 0.08));
+            document.getElementById('ikonSatpam').innerText = '🤩';
+            const ucapan = jumlahBarisHapus >= 2
+                ? "Edan euy sakaligus loba! Tabung gasna langsung dikirim ka warung!"
+                : "Mantap kang! Tabung gas melonna geus rapi berbaris!";
+            ngomongSunda(ucapan);
         }
+    }
 
-        function tutupGame() {
-            if (!sedangBerputar) {
-                document.getElementById('modalGame').style.display = 'none';
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    function balokBaru() {
+        const idAcak = Math.floor(Math.random() * 7) + 1;
+        pemain.tipe = idAcak;
+        pemain.matrix = BENTUK[idAcak].map(row => [...row]);
+        pemain.pos.y = 0;
+        pemain.pos.x = Math.floor(KOLOM / 2) - Math.floor(pemain.matrix[0].length / 2);
+
+        if (tabrakan(papan, pemain)) {
+            gameBerjalan = false;
+            document.getElementById('ikonSatpam').innerText = '😱';
+            document.getElementById('judulOverlay').innerText = 'RUNGKAD POS SATPAMNA!';
+            document.getElementById('teksOverlay').innerText = `Tabung gasna numpuk ka luhur! Skor akhir ronda: ${skor}`;
+            document.getElementById('layarOverlay').style.display = 'flex';
+            bunyiNada(250, 'sawtooth', 0.25, 0);
+            bunyiNada(180, 'sawtooth', 0.4, 0.2);
+            ngomongSunda("Hakan ku sia! Tabung gasna numpuk ka luhur, rungkad pos satpamna!");
+        }
+    }
+
+    // Fungsi Kontrol Mouse & Keyboard
+    function geserKiri() {
+        if (!gameBerjalan) return;
+        pemain.pos.x--;
+        if (tabrakan(papan, pemain)) pemain.pos.x++;
+        else bunyiNada(300, 'sine', 0.04);
+        gambarPapan();
+    }
+
+    function geserKanan() {
+        if (!gameBerjalan) return;
+        pemain.pos.x++;
+        if (tabrakan(papan, pemain)) pemain.pos.x--;
+        else bunyiNada(300, 'sine', 0.04);
+        gambarPapan();
+    }
+
+    function turunSatu() {
+        if (!gameBerjalan) return;
+        pemain.pos.y++;
+        if (tabrakan(papan, pemain)) {
+            pemain.pos.y--;
+            gabungKePapan();
+            bunyiNada(180, 'triangle', 0.08);
+            bersihkanBaris();
+            balokBaru();
+        }
+        dropCounter = 0;
+        gambarPapan();
+    }
+
+    function jatuhLangsung() {
+        if (!gameBerjalan) return;
+        while (!tabrakan(papan, pemain)) {
+            pemain.pos.y++;
+        }
+        pemain.pos.y--;
+        gabungKePapan();
+        bunyiNada(150, 'square', 0.1);
+        bersihkanBaris();
+        balokBaru();
+        dropCounter = 0;
+        gambarPapan();
+    }
+
+    function putarMatrix(matrix) {
+        for (let y = 0; y < matrix.length; ++y) {
+            for (let x = 0; x < y; ++x) {
+                [matrix[x][y], matrix[y][x]] = [matrix[y][x], matrix[x][y]];
             }
         }
+        matrix.forEach(row => row.reverse());
+    }
 
-        // Logika Utama Putaran 6x5 + Runtuh Beruntun (Tumble)
-        async function mulaiPutaran() {
-            if (sedangBerputar) return;
-            const taruhanAktual = (modeBet === 'ALL') ? poin : modeBet;
-
-            if (poin <= 0 || poin < taruhanAktual) {
-                document.getElementById('infoMenang').innerText = "Poin teu cukup bro! Klik '+ Isi Ulang 50rb' di luhur.";
-                ngomongSunda("Poinna beak bro, isi ulang heula atuh!");
+    function putarBalok() {
+        if (!gameBerjalan) return;
+        const posAwal = pemain.pos.x;
+        let offset = 1;
+        putarMatrix(pemain.matrix);
+        while (tabrakan(papan, pemain)) {
+            pemain.pos.x += offset;
+            offset = -(offset + (offset > 0 ? 1 : -1));
+            if (offset > pemain.matrix[0].length) {
+                // Batal putar kalau mentok dinding
+                putarMatrix(pemain.matrix);
+                putarMatrix(pemain.matrix);
+                putarMatrix(pemain.matrix);
+                pemain.pos.x = posAwal;
                 return;
             }
-
-            const isAllIn = (modeBet === 'ALL' && poin > 0);
-            poin -= taruhanAktual;
-            updatePoin();
-            sedangBerputar = true;
-            document.getElementById('btnPutar').disabled = true;
-            document.getElementById('boxMesin').classList.remove('jackpot-shake');
-            document.getElementById('totalPengali').innerText = '1x';
-            document.getElementById('menangPutaran').innerText = '0';
-            document.getElementById('infoMenang').innerText = isAllIn ? "😱 WADUH ALL-IN! DEG-DEGAN EUY..." : "Ngacak 30 simbol...";
-
-            // Animasi acak papan 5 kali cepat
-            for (let i = 0; i < 5; i++) {
-                gridData = Array.from({ length: 30 }, () => buatItemAcak());
-                renderPapanGrid();
-                efekJatuh();
-                await jeda(90);
-            }
-
-            let totalMenangKotor = 0;
-            let combo = 0;
-
-            // Loop Runtuh (Tumble) selama masih ada minimal 8 simbol kembar
-            while (true) {
-                const hitungan = {};
-                gridData.forEach((item) => {
-                    if (item.jenis === 'simbol') {
-                        hitungan[item.nilai] = (hitungan[item.nilai] || 0) + 1;
-                    }
-                });
-
-                // Cari simbol yang muncul >= 8 kali
-                const simbolPecah = Object.keys(hitungan).filter(s => hitungan[s] >= 8);
-                if (simbolPecah.length === 0) break;
-
-                combo++;
-                let indeksPecah = [];
-                let poinRondeIni = 0;
-
-                simbolPecah.forEach(sym => {
-                    const jumlah = hitungan[sym];
-                    // Semakin banyak yang kembar (8, 10, 12+), hadiah makin besar
-                    const pengaliSimbol = (jumlah >= 12) ? 2.5 : (jumlah >= 10) ? 1.2 : 0.6;
-                    poinRondeIni += Math.floor(taruhanAktual * pengaliSimbol);
-
-                    gridData.forEach((item, idx) => {
-                        if (item.jenis === 'simbol' && item.nilai === sym) {
-                            indeksPecah.push(idx);
-                        }
-                    });
-                });
-
-                totalMenangKotor += poinRondeIni;
-                document.getElementById('menangPutaran').innerText = formatAngka(totalMenangKotor);
-                document.getElementById('infoMenang').innerText = `💥 PECAH COMBO ${combo}x! (+${formatAngka(poinRondeIni)})`;
-
-                // Sorot simbol yang meledak
-                renderPapanGrid(indeksPecah);
-                efekPecah(combo);
-                await jeda(550);
-
-                // Ganti simbol yang meledak dengan simbol baru dari atas
-                indeksPecah.forEach(idx => {
-                    gridData[idx] = buatItemAcak();
-                });
-                renderPapanGrid();
-                efekJatuh();
-                await jeda(350);
-            }
-
-            // Cek Bola Pengali Petir di Papan jika ada kemenangan
-            if (totalMenangKotor > 0) {
-                let jumlahPengali = 0;
-                let indeksPengali = [];
-                gridData.forEach((item, idx) => {
-                    if (item.jenis === 'pengali') {
-                        jumlahPengali += item.nilai;
-                        indeksPengali.push(idx);
-                    }
-                });
-
-                let totalAkhir = totalMenangKotor;
-                if (jumlahPengali > 0) {
-                    renderPapanGrid(indeksPengali);
-                    efekPetir();
-                    document.getElementById('totalPengali').innerText = `${jumlahPengali}x`;
-                    totalAkhir = totalMenangKotor * jumlahPengali;
-                    document.getElementById('menangPutaran').innerText = formatAngka(totalAkhir);
-                    await jeda(500);
-                }
-
-                poin += totalAkhir;
-                updatePoin();
-
-                if (totalAkhir >= taruhanAktual * 5 || jumlahPengali >= 5) {
-                    efekMenangBesar();
-                    hujanEmoji();
-                    document.getElementById('boxMesin').classList.add('jackpot-shake');
-                    document.getElementById('infoMenang').innerText = `⚡ SENSATIONAL! TOTAL MENANG +${formatAngka(totalAkhir)} Poin!`;
-                    ngomongSunda(pilihAcak(kataMenangBesar));
-                } else {
-                    document.getElementById('infoMenang').innerText = `👍 PECAH! Menang +${formatAngka(totalAkhir)} Poin!`;
-                    ngomongSunda(pilihAcak(kataMenangKecil));
-                }
-            } else {
-                efekKalah();
-                if (isAllIn) {
-                    document.getElementById('infoMenang').innerText = "💀 RUNGKAD TOTAL! ALL-IN BEAK KABEH!";
-                    ngomongSunda("Hakan ku sia! All in beak kabeh, rungkad total bosku!");
-                } else {
-                    document.getElementById('infoMenang').innerText = "😂 HAKAN KU SIA! Euweuh nu pecah!";
-                    ngomongSunda(pilihAcak(kataKalah));
-                }
-            }
-
-            sedangBerputar = false;
-            document.getElementById('btnPutar').disabled = false;
         }
+        bunyiNada(450, 'sine', 0.05);
+        gambarPapan();
+    }
 
-        function updatePoin() {
-            document.getElementById('poinHeader').innerText = formatAngka(poin);
-            document.getElementById('poinModal').innerText = formatAngka(poin);
-            updateTombolPutar();
+    function updateLoop(time = 0) {
+        if (!gameBerjalan) return;
+        const deltaTime = time - lastTime;
+        lastTime = time;
+        dropCounter += deltaTime;
+        if (dropCounter > dropInterval) {
+            turunSatu();
         }
+        gambarPapan();
+        requestAnimationFrame(updateLoop);
+    }
 
-        function isiUlang() {
-            poin += 50000;
-            updatePoin();
-            efekPecah(2);
-            ngomongSunda("Saldo geus diisi ulang lima puluh rebu poin, gaskeun sultan!");
-        }
+    function mulaiGame() {
+        papan = buatPapanKosong();
+        skor = 0;
+        totalBaris = 0;
+        document.getElementById('skor').innerText = '0';
+        document.getElementById('baris').innerText = '0';
+        document.getElementById('ikonSatpam').innerText = '👮‍♂️';
+        document.getElementById('layarOverlay').style.display = 'none';
+        gameBerjalan = true;
+        balokBaru();
+        ngomongSunda("Siap komandan! Rapikeun tabung gas melonna!");
+        lastTime = performance.now();
+        updateLoop();
+    }
 
-        tampilkanGame(daftarGame);
-    </script>
+    // Dukungan Keyboard Opsional
+    document.addEventListener('keydown', event => {
+        if (!gameBerjalan) return;
+        if (event.key === 'ArrowLeft') geserKiri();
+        else if (event.key === 'ArrowRight') geserKanan();
+        else if (event.key === 'ArrowDown') turunSatu();
+        else if (event.key === 'ArrowUp') putarBalok();
+        else if (event.key === ' ') jatuhLangsung();
+    });
+
+    papan = buatPapanKosong();
+    gambarPapan();
+</script>
+
 </body>
 </html>
